@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-11",
+  "notes": {
+    "de": ["Erste App-Version: installierbar, mit Offline-Modus und automatischer Update-Prüfung."],
+    "en": ["First app version: installable, with offline mode and automatic update check."],
+    "fr": ["Première version de l’appli : installable, avec mode hors ligne et vérification automatique des mises à jour."]
+  }
+}
