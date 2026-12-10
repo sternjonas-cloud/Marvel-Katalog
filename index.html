@@ -17321,7 +17321,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
             const active = sel.includes(f.id);
             const count = MASTER_ENTRIES.filter((en) => (f.test ? f.test(en.streaming || '') : !en.streaming)).length;
             const face = getStreamingBadgeHtml(f.test ? f.id : '');
-            return `<button type="button" data-stream="${f.id}" class="flex items-center justify-between gap-2 w-full text-left px-2.5 py-1.5 rounded-lg text-sm transition ${active ? 'bg-red-600/20 text-white' : 'text-slate-300 hover:bg-slate-800'}"><span class="flex items-center gap-2">${face}</span><span class="flex items-center gap-2"><span class="text-xs text-slate-500">${count}</span>${active ? '<span class="text-red-400">✓</span>' : ''}</span></button>`;
+            return `<button type="button" data-stream="${f.id}" class="flex items-center justify-between gap-2 w-full text-left px-2.5 py-1.5 rounded-lg text-sm transition ${active ? 'bg-red-600/20 text-white' : 'text-slate-300 hover:bg-slate-800'}"><span class="flex items-center gap-2">${face}</span><span class="flex items-center gap-2"><span class="text-xs text-slate-500">${count === 0 ? '00' : count}</span>${active ? '<span class="text-red-400">✓</span>' : ''}</span></button>`;
           }).join('');
         }
       }

@@ -1,15 +1,15 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "date": "2026-12-11",
   "notes": {
     "de": [
-      "Abhaken geht jetzt deutlich schneller, vor allem auf dem Handy."
+      "Test-Update: Streaming-Anbieter ohne Titel zeigen jetzt „00“ statt „0“."
     ],
     "en": [
-      "Marking titles as watched is now much faster, especially on phones."
+      "Test update: streaming providers with no titles now show “00” instead of “0”."
     ],
     "fr": [
-      "Marquer un titre comme vu est maintenant beaucoup plus rapide, surtout sur mobile."
+      "Mise à jour de test : les services de streaming sans titre affichent « 00 » au lieu de « 0 »."
     ]
   }
 }
