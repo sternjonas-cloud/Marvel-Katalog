@@ -15844,6 +15844,19 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
       return e ? e.id : null;
     }
 
+    // Schnelles Neuzeichnen nach dem Abhaken: nur die betroffene Karte neu aufbauen statt aller Karten
+    function rerenderAfterWatchChange(entryId) {
+      try {
+        if (entryId && state.mode !== 'block' && getFilteredEntries().some((e) => e.id === entryId)) {
+          updateProgressHeader();
+          renderCategoryButtons();
+          renderEntries(entryId);
+          return;
+        }
+      } catch (e) { /* Sicherheitsnetz: vollständig neu zeichnen */ }
+      render();
+    }
+
     function toggleEntryWatched(entryId) {
       const entry = MASTER_ENTRIES.find((e) => e.id === entryId);
       if (!entry) return;
@@ -15866,7 +15879,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
         }
       }
       saveState();
-      if (!collapseIfRemoved(entryId)) render();
+      if (!collapseIfRemoved(entryId)) rerenderAfterWatchChange(entryId);
     }
 
     // Mehrfach gesehen: gespeichert wird nur ab 2 (Standard bei gesetztem Haken = 1x)
@@ -15945,7 +15958,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
       }
       saveState();
       const ownerId = ownerEntryIdOfEpisode(epId);
-      if (!(ownerId && collapseIfRemoved(ownerId))) render();
+      if (!(ownerId && collapseIfRemoved(ownerId))) rerenderAfterWatchChange(ownerId);
     }
 
     function toggleSeasonWatched(season) {
@@ -15960,7 +15973,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
       }
       saveState();
       const ownerId = season.episodes.length ? ownerEntryIdOfEpisode(season.episodes[0].id) : null;
-      if (!(ownerId && collapseIfRemoved(ownerId))) render();
+      if (!(ownerId && collapseIfRemoved(ownerId))) rerenderAfterWatchChange(ownerId);
     }
 
     function toggleIgnoreEntry(entryId) {
