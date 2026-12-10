@@ -1,15 +1,21 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "date": "2026-12-11",
   "notes": {
     "de": [
-      "Test-Update: Streaming-Anbieter ohne Titel zeigen jetzt „00“ statt „0“."
+      "Reihenfolgen-Knöpfe und Sprachwechsel reagieren deutlich schneller.",
+      "Neuer Flammen-Effekt beim Fun-Fact-Button von First Steps („Flamme an“).",
+      "Winter Soldier hat den Button „Heil Hydra“, Endgame wieder den normalen Button."
     ],
     "en": [
-      "Test update: streaming providers with no titles now show “00” instead of “0”."
+      "Order buttons and language switch respond much faster.",
+      "New flame effect on the First Steps fun-fact button (“Flame on”).",
+      "Winter Soldier now has the “Hail Hydra” button; Endgame is back to the normal button."
     ],
     "fr": [
-      "Mise à jour de test : les services de streaming sans titre affichent « 00 » au lieu de « 0 »."
+      "Les boutons d’ordre et le changement de langue réagissent beaucoup plus vite.",
+      "Nouvel effet de flammes sur le bouton fun fact de First Steps (« Flame on »).",
+      "Winter Soldier a le bouton « Vive l’Hydra » ; Endgame retrouve le bouton normal."
     ]
   }
 }
