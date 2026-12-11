@@ -1,27 +1,18 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "date": "2026-12-11",
   "notes": {
     "de": [
-      "Neu: Der Iron-Man-Button „Ich bin Iron Man“ mit Arc-Reaktor-Effekt und der Spider-Man-Button mit abseilender Spinne.",
-      "Die Suche öffnet nach dem Löschen mit dem X am Handy die Tastatur nicht mehr von selbst.",
-      "Neue Fun Facts bei Iron Man (Coulson), The Avengers und Spider-Man; Besetzung für Agents of S.H.I.E.L.D.: Slingshot ergänzt.",
-      "Daily Bugle Staffel 4 steht jetzt direkt nach Morbius.",
-      "Viele Wikipedia-Links für Darsteller und Sprecher ergänzt und geprüft."
+      "Neu im Kasten „Gesamte mit Marvel verbrachte Zeit“: Zeile „Gesehen gesamt“ mit der Zahl aller gesehenen Filme und Folgen, Mehrfachsichtungen eingerechnet.",
+      "Weitere Wikipedia-Links für Darsteller und Sprecher bei X-Men: Erste Entscheidung ergänzt und geprüft."
     ],
     "en": [
-      "New: the Iron Man button “I am Iron Man” with an arc reactor effect, and the Spider-Man button with a spider descending on a thread.",
-      "On phones, clearing the search with the X no longer reopens the keyboard by itself.",
-      "New fun facts for Iron Man (Coulson), The Avengers and Spider-Man; cast added for Agents of S.H.I.E.L.D.: Slingshot.",
-      "The Daily Bugle season 4 now sits right after Morbius.",
-      "Many Wikipedia links for actors and voice actors added and checked."
+      "New in the “Total time spent with Marvel” box: a “Watched in total” line with the number of all films and episodes watched, counting repeat viewings.",
+      "More Wikipedia links for actors and voice actors in X-Men: First Class added and checked."
     ],
     "fr": [
-      "Nouveau : le bouton « Je suis Iron Man » avec effet de réacteur Arc, et le bouton Spider-Man avec une araignée qui descend sur son fil.",
-      "Sur mobile, effacer la recherche avec le X ne rouvre plus le clavier tout seul.",
-      "Nouveaux fun facts pour Iron Man (Coulson), The Avengers et Spider-Man ; distribution ajoutée pour Agents of S.H.I.E.L.D. : Slingshot.",
-      "La saison 4 de The Daily Bugle se place maintenant juste après Morbius.",
-      "De nombreux liens Wikipédia pour acteurs et voix ajoutés et vérifiés."
+      "Nouveau dans l’encadré « Temps total passé avec Marvel » : une ligne « Vus au total » avec le nombre de films et d’épisodes vus, revisionnages compris.",
+      "Autres liens Wikipédia pour acteurs et voix dans X-Men : Le Commencement ajoutés et vérifiés."
     ]
   }
 }
