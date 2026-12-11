@@ -1,27 +1,27 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "date": "2026-12-11",
   "notes": {
     "de": [
-      "Neues App-Icon: rotes Notizbuch mit geprägtem Stern.",
-      "Neu: The Daily Bugle Staffel 2 (TikTok) und Staffel 4 (zu Morbius), mit Beschreibungen; die bisherige Staffel 2 ist jetzt Staffel 3.",
-      "Reihenfolge angepasst: Serien der Erde 534834 vor den X-Men-Zeichentrickserien, Kingsman und Baymax im Block hinter Fantastic Four (2015).",
-      "Neue „Vorher sehen“-Empfehlungen bei X-Men: Zukunft ist Vergangenheit, Apocalypse und Dark Phoenix.",
-      "Zahlreiche Besetzungen, Sprecher, Links und Fun Facts ergänzt und korrigiert; Sound-Lautstärken angepasst."
+      "Neu: Der Iron-Man-Button „Ich bin Iron Man“ mit Arc-Reaktor-Effekt und der Spider-Man-Button mit abseilender Spinne.",
+      "Die Suche öffnet nach dem Löschen mit dem X am Handy die Tastatur nicht mehr von selbst.",
+      "Neue Fun Facts bei Iron Man (Coulson), The Avengers und Spider-Man; Besetzung für Agents of S.H.I.E.L.D.: Slingshot ergänzt.",
+      "Daily Bugle Staffel 4 steht jetzt direkt nach Morbius.",
+      "Viele Wikipedia-Links für Darsteller und Sprecher ergänzt und geprüft."
     ],
     "en": [
-      "New app icon: red notebook with an embossed star.",
-      "New: The Daily Bugle season 2 (TikTok) and season 4 (leading into Morbius), with descriptions; the former season 2 is now season 3.",
-      "Order adjusted: Earth-534834 series before the X-Men animated series; Kingsman and Baymax in block order after Fantastic Four (2015).",
-      "New “watch before” recommendations for X-Men: Days of Future Past, Apocalypse and Dark Phoenix.",
-      "Many casts, voice actors, links and fun facts added and corrected; sound volumes adjusted."
+      "New: the Iron Man button “I am Iron Man” with an arc reactor effect, and the Spider-Man button with a spider descending on a thread.",
+      "On phones, clearing the search with the X no longer reopens the keyboard by itself.",
+      "New fun facts for Iron Man (Coulson), The Avengers and Spider-Man; cast added for Agents of S.H.I.E.L.D.: Slingshot.",
+      "The Daily Bugle season 4 now sits right after Morbius.",
+      "Many Wikipedia links for actors and voice actors added and checked."
     ],
     "fr": [
-      "Nouvelle icône : carnet rouge avec une étoile en relief.",
-      "Nouveau : The Daily Bugle saison 2 (TikTok) et saison 4 (vers Morbius), avec descriptions ; l’ancienne saison 2 devient la saison 3.",
-      "Ordre ajusté : séries de la Terre-534834 avant les séries animées X-Men ; Kingsman et Baymax en mode bloc après Fantastic Four (2015).",
-      "Nouvelles recommandations « à voir avant » pour X-Men : Days of Future Past, Apocalypse et Dark Phoenix.",
-      "De nombreuses distributions, voix, liens et fun facts ajoutés et corrigés ; volumes des sons ajustés."
+      "Nouveau : le bouton « Je suis Iron Man » avec effet de réacteur Arc, et le bouton Spider-Man avec une araignée qui descend sur son fil.",
+      "Sur mobile, effacer la recherche avec le X ne rouvre plus le clavier tout seul.",
+      "Nouveaux fun facts pour Iron Man (Coulson), The Avengers et Spider-Man ; distribution ajoutée pour Agents of S.H.I.E.L.D. : Slingshot.",
+      "La saison 4 de The Daily Bugle se place maintenant juste après Morbius.",
+      "De nombreux liens Wikipédia pour acteurs et voix ajoutés et vérifiés."
     ]
   }
 }
