@@ -1,7 +1,7 @@
 /* Service Worker – Marvel-Katalog
    Eigene Seiten/Dateien: erst Netzwerk (immer die neueste Version), bei fehlendem Internet aus dem Zwischenspeicher.
    Fremde Dateien (Tailwind, Schrift): aus dem Zwischenspeicher, im Hintergrund aktualisiert. */
-const VERSION = '1.0.7';
+const VERSION = '1.0.8';
 const CORE = 'katalog-core-' + VERSION;
 const RUNTIME = 'katalog-runtime-v1';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './version.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];

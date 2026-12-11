@@ -1,18 +1,21 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "date": "2026-12-11",
   "notes": {
     "de": [
-      "Neu im Kasten „Gesamte mit Marvel verbrachte Zeit“: Zeile „Gesehen gesamt“ mit der Zahl aller gesehenen Filme und Folgen, Mehrfachsichtungen eingerechnet.",
-      "Weitere Wikipedia-Links für Darsteller und Sprecher bei X-Men: Erste Entscheidung ergänzt und geprüft."
+      "Fassungen wie More Fun Stuff, Encore und Super Duper Cut zählen jetzt auch als Sichtung des Hauptfilms; ihre Zeit wird nur mit dem Mehr an Minuten gerechnet.",
+      "Neues Bestätigungsfenster beim Zurücksetzen von mehrfach gesehenen Einträgen und beim Entfernen eines Hauptfilms mit abgehakter Fassung.",
+      "Die Streaming-Übersicht zeigt keine Doppelnull mehr."
     ],
     "en": [
-      "New in the “Total time spent with Marvel” box: a “Watched in total” line with the number of all films and episodes watched, counting repeat viewings.",
-      "More Wikipedia links for actors and voice actors in X-Men: First Class added and checked."
+      "Versions like More Fun Stuff, Encore and Super Duper Cut now also count as a viewing of the main film; their time only adds the extra minutes.",
+      "New confirmation window when resetting entries watched several times and when removing a main film whose extended version is ticked.",
+      "The streaming overview no longer shows a double zero."
     ],
     "fr": [
-      "Nouveau dans l’encadré « Temps total passé avec Marvel » : une ligne « Vus au total » avec le nombre de films et d’épisodes vus, revisionnages compris.",
-      "Autres liens Wikipédia pour acteurs et voix dans X-Men : Le Commencement ajoutés et vérifiés."
+      "Les versions comme More Fun Stuff, Encore et Super Duper Cut comptent désormais aussi comme un visionnage du film principal ; seul le surplus de minutes est ajouté.",
+      "Nouvelle fenêtre de confirmation lors de la réinitialisation d’entrées vues plusieurs fois et du retrait d’un film principal dont la version longue est cochée.",
+      "L’aperçu du streaming n’affiche plus de double zéro."
     ]
   }
 }

@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <title>Der Große Marvel Film- &amp; Serien-Katalog</title>
+<title>Der Große Marvel Film- &amp; Serien-Katalog</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -4397,10 +4397,11 @@
       },
       {
         id: 'deadpool-2-super-duper-cut-2018',
+        extendedOf: 'deadpool-2-2018',
         title: 'Deadpool Super Duper $@%!#& Cut',
         type: 'Film',
         year: 2018,
-        duration: 134,
+        duration: 15,
         streaming: '',
         fsk: 18,
         releaseOrder: 2018.052,
@@ -4728,6 +4729,7 @@
       },
       {
         id: 'avengers-endgame-encore-2026',
+        extendedOf: 'avengers-endgame-2019',
         title: 'Avengers: Endgame (Encore Re-Release)',
         type: 'Credit-Einschub',
         year: 2026,
@@ -4754,6 +4756,7 @@
       },
       {
         id: 'avengers-endgame-encore-film-2026',
+        extendedOf: 'avengers-endgame-2019',
         title: 'Avengers: Endgame (Encore Re-Release)',
         type: 'Film',
         year: 2026,
@@ -5300,6 +5303,7 @@
       },
       {
         id: 'spiderman-no-way-home-more-fun-stuff-2022',
+        extendedOf: 'spiderman-no-way-home-2021',
         title: 'Spider-Man: No Way Home – The More Fun Stuff Version',
         type: 'Film',
         year: 2022,
@@ -5322,6 +5326,7 @@
       },
       {
         id: 'spiderman-no-way-home-more-fun-stuff-einschub-2022',
+        extendedOf: 'spiderman-no-way-home-2021',
         title: 'Spider-Man: No Way Home (More Fun Stuff Version)',
         type: 'Credit-Einschub',
         year: 2022,
@@ -14879,6 +14884,7 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
 
     function saveState() {
       try {
+        if (typeof normalizeAddons === 'function') normalizeAddons();
         if (state.viewCounts) {
           Object.keys(state.viewCounts).forEach((id) => {
             if (!state.watched.includes(id)) delete state.viewCounts[id];
@@ -16156,11 +16162,142 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
       render();
     }
 
-    function toggleEntryWatched(entryId) {
+    // Fassungen (z. B. More Fun Stuff, Encore, Super Duper Cut): zählen immer auch als Sichtung des Hauptfilms (extendedOf)
+    let _addonMap = null;
+    function addonBaseOf(id) {
+      if (!_addonMap) {
+        _addonMap = {};
+        MASTER_ENTRIES.forEach((e) => { if (e.extendedOf) _addonMap[e.id] = e.extendedOf; });
+      }
+      return _addonMap[id] || null;
+    }
+    function addonsOf(baseId) {
+      addonBaseOf('');
+      return Object.keys(_addonMap).filter((k) => _addonMap[k] === baseId);
+    }
+    function addonViewSum(baseId) {
+      return addonsOf(baseId).reduce((sum, id) => sum + getViews(id), 0);
+    }
+    // Der Hauptfilm hat mindestens so viele Sichtungen wie seine Fassungen zusammen
+    function normalizeAddons() {
+      let changed = false;
+      Object.keys(_addonMap || (addonBaseOf(''), _addonMap)).forEach((aid) => {
+        if (!state.watched.includes(aid)) return;
+        const base = _addonMap[aid];
+        const need = addonViewSum(base);
+        if (!state.watched.includes(base)) { state.watched.push(base); changed = true; }
+        if (getViews(base) < need) { setViews(base, need); changed = true; }
+      });
+      return changed;
+    }
+    function L3(de, en, fr) {
+      return currentLang === 'en' ? en : currentLang === 'fr' ? fr : de;
+    }
+
+    // Kleiner Hinweis unten (verschwindet von selbst)
+    let _hintTimer = null;
+    function showHintToast(text) {
+      let el = document.getElementById('hint-toast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'hint-toast';
+        el.setAttribute('role', 'status');
+        el.style.cssText = 'position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;z-index:10001;background:#1c1917;border:1px solid #b45309;color:#fde68a;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .25s;opacity:0';
+        document.body.appendChild(el);
+      }
+      el.textContent = text;
+      el.style.display = 'block';
+      requestAnimationFrame(() => { el.style.opacity = '1'; });
+      clearTimeout(_hintTimer);
+      _hintTimer = setTimeout(() => { el.style.opacity = '0'; setTimeout(() => { el.style.display = 'none'; }, 260); }, 3500);
+    }
+
+    // Bestätigungsfenster (unten, gleicher Stil wie der Hinweis)
+    function askRemoval(text, onConfirm, onCancel) {
+      const old = document.getElementById('confirm-sheet');
+      if (old) old.remove();
+      const ov = document.createElement('div');
+      ov.id = 'confirm-sheet';
+      ov.style.cssText = 'position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px calc(16px) calc(16px + env(safe-area-inset-bottom));';
+      const card = document.createElement('div');
+      card.setAttribute('role', 'alertdialog');
+      card.setAttribute('aria-modal', 'true');
+      card.style.cssText = 'width:100%;max-width:420px;background:#1c1917;border:1px solid #b45309;color:#fde68a;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.6);';
+      const h = document.createElement('div');
+      h.style.cssText = 'font-weight:700;font-size:16px;margin-bottom:6px;color:#fef3c7';
+      h.textContent = L3('Zurücksetzen?', 'Reset?', 'Réinitialiser ?');
+      const t = document.createElement('div');
+      t.style.cssText = 'font-size:14px;line-height:1.45;margin-bottom:14px';
+      t.textContent = text;
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:10px;justify-content:flex-end';
+      const mk = (label, primary) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        b.style.cssText = primary
+          ? 'padding:9px 16px;border-radius:10px;font-weight:700;font-size:14px;background:#b45309;color:#fff7ed;border:1px solid #d97706;cursor:pointer'
+          : 'padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px;background:transparent;color:#fde68a;border:1px solid #78350f;cursor:pointer';
+        return b;
+      };
+      const bNo = mk(L3('Abbrechen', 'Cancel', 'Annuler'), false);
+      const bYes = mk(L3('Entfernen', 'Remove', 'Retirer'), true);
+      const close = () => { document.removeEventListener('keydown', onKey); ov.remove(); };
+      const cancel = () => { close(); if (onCancel) onCancel(); };
+      const onKey = (e) => { if (e.key === 'Escape') cancel(); };
+      bNo.addEventListener('click', cancel);
+      bYes.addEventListener('click', () => { close(); onConfirm(); });
+      ov.addEventListener('click', (e) => { if (e.target === ov) cancel(); });
+      document.addEventListener('keydown', onKey);
+      row.appendChild(bNo); row.appendChild(bYes);
+      card.appendChild(h); card.appendChild(t); card.appendChild(row);
+      ov.appendChild(card);
+      document.body.appendChild(ov);
+      bNo.focus();
+    }
+
+    // Muss beim Entfernen gefragt werden? Liefert den Text oder null.
+    function removalPrompt(entry) {
+      const title = entry.title;
+      if (Array.isArray(entry.seasons) && entry.seasons.length > 0) {
+        const max = Math.max(0, ...getAllEpisodeIds(entry).map(getViews));
+        if (max < 2) return null;
+        return L3(`Mindestens eine Folge wurde mehrfach gesehen (bis zu ${max}×). Trotzdem zurücksetzen?`,
+                  `At least one episode was watched several times (up to ${max}×). Reset anyway?`,
+                  `Au moins un épisode a été vu plusieurs fois (jusqu’à ${max} fois). Réinitialiser quand même ?`);
+      }
+      const n = getViews(entry.id);
+      const m = addonBaseOf(entry.id) ? 0 : addonViewSum(entry.id);
+      if (m > 0) {
+        return n >= 2
+          ? L3(`„${title}“ wurde ${n}× gesehen. Die erweiterte Fassung (${m}×) wird mit zurückgesetzt.`,
+               `“${title}” was watched ${n}×. The extended version (${m}×) will be reset as well.`,
+               `« ${title} » a été vu ${n} fois. La version longue (${m} fois) sera aussi réinitialisée.`)
+          : L3(`„${title}“ wird entfernt – die erweiterte Fassung (${m}×) wird mit zurückgesetzt.`,
+               `“${title}” will be removed – the extended version (${m}×) will be reset as well.`,
+               `« ${title} » sera retiré – la version longue (${m} fois) sera aussi réinitialisée.`);
+      }
+      if (n >= 2) {
+        return L3(`„${title}“ wurde ${n}× gesehen. Alle Sichtungen entfernen?`,
+                  `“${title}” was watched ${n}×. Remove all viewings?`,
+                  `« ${title} » a été vu ${n} fois. Supprimer tous les visionnages ?`);
+      }
+      return null;
+    }
+
+    function toggleEntryWatched(entryId, confirmed) {
       const entry = MASTER_ENTRIES.find((e) => e.id === entryId);
       if (!entry) return;
 
       const watchedNow = isEntryWatched(entry);
+      if (watchedNow && !confirmed) {
+        const prompt = removalPrompt(entry);
+        if (prompt) {
+          askRemoval(prompt, () => toggleEntryWatched(entryId, true), () => rerenderAfterWatchChange(entryId));
+          return;
+        }
+      }
+      let needFullRender = false;
       if (Array.isArray(entry.seasons) && entry.seasons.length > 0) {
         const epIds = getAllEpisodeIds(entry);
         if (watchedNow) {
@@ -16171,13 +16308,42 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           state.watched = Array.from(set);
         }
       } else {
+        const base = addonBaseOf(entry.id);
         if (watchedNow) {
+          const own = getViews(entry.id);
+          if (!base) {
+            // Hauptfilm: Fassungen werden mit entfernt
+            addonsOf(entry.id).forEach((aid) => {
+              state.watched = state.watched.filter((id) => id !== aid);
+              if (state.viewCounts) delete state.viewCounts[aid];
+              needFullRender = true;
+            });
+          }
           state.watched = state.watched.filter((id) => id !== entry.id);
+          if (state.viewCounts) delete state.viewCounts[entry.id];
+          if (base && state.watched.includes(base)) {
+            // Fassung entfernt: ihre Sichtungen zählen nicht mehr beim Hauptfilm
+            const rest = getViews(base) - own;
+            if (rest <= 0) {
+              state.watched = state.watched.filter((id) => id !== base);
+              if (state.viewCounts) delete state.viewCounts[base];
+            } else {
+              setViews(base, rest);
+            }
+            needFullRender = true;
+          }
         } else if (!state.watched.includes(entry.id)) {
           state.watched.push(entry.id);
+          if (base) {
+            // Erstes Abhaken einer Fassung zählt auch beim Hauptfilm
+            if (state.watched.includes(base)) setViews(base, getViews(base) + 1);
+            else state.watched.push(base);
+            needFullRender = true;
+          }
         }
       }
       saveState();
+      if (needFullRender) { render(); return; }
       if (!collapseIfRemoved(entryId)) rerenderAfterWatchChange(entryId);
     }
 
@@ -16204,7 +16370,28 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
     }
 
     function changeEntryViews(entry, delta) {
-      const ids = Array.isArray(entry.seasons) && entry.seasons.length > 0 ? getAllEpisodeIds(entry) : [entry.id];
+      const isSeries = Array.isArray(entry.seasons) && entry.seasons.length > 0;
+      if (!isSeries) {
+        const base = addonBaseOf(entry.id);
+        if (!base && delta < 0) {
+          const min = addonViewSum(entry.id);
+          if (min > 0 && getViews(entry.id) + delta < min) {
+            showHintToast(L3(`Mindestens ${min}× – die erweiterte Fassung wurde ${min}× gesehen.`,
+                             `At least ${min}× – the extended version was watched ${min}×.`,
+                             `Au moins ${min} fois – la version longue a été vue ${min} fois.`));
+            return;
+          }
+        }
+        if (state.watched.includes(entry.id)) setViews(entry.id, Math.max(1, getViews(entry.id) + delta));
+        if (base) {
+          if (!state.watched.includes(base)) state.watched.push(base);
+          setViews(base, Math.max(1, getViews(base) + delta));
+        }
+        saveState();
+        render();
+        return;
+      }
+      const ids = getAllEpisodeIds(entry);
       ids.forEach((id) => {
         if (state.watched.includes(id)) setViews(id, Math.max(1, getViews(id) + delta));
       });
@@ -16249,8 +16436,17 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
       return wrap;
     }
 
-    function toggleEpisodeWatched(epId) {
+    function toggleEpisodeWatched(epId, confirmed) {
       if (state.watched.includes(epId)) {
+        if (!confirmed && getViews(epId) >= 2) {
+          const n = getViews(epId);
+          askRemoval(L3(`Diese Folge wurde ${n}× gesehen. Alle Sichtungen entfernen?`,
+                        `This episode was watched ${n}×. Remove all viewings?`,
+                        `Cet épisode a été vu ${n} fois. Supprimer tous les visionnages ?`),
+                     () => toggleEpisodeWatched(epId, true),
+                     () => rerenderAfterWatchChange(ownerEntryIdOfEpisode(epId)));
+          return;
+        }
         state.watched = state.watched.filter((id) => id !== epId);
       } else {
         state.watched.push(epId);
@@ -16260,9 +16456,21 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
       if (!(ownerId && collapseIfRemoved(ownerId))) rerenderAfterWatchChange(ownerId);
     }
 
-    function toggleSeasonWatched(season) {
+    function toggleSeasonWatched(season, confirmed) {
       const epIds = season.episodes.map((ep) => ep.id);
       const allDone = epIds.every((id) => state.watched.includes(id));
+      if (allDone && !confirmed) {
+        const max = Math.max(0, ...epIds.map(getViews));
+        if (max >= 2) {
+          const ownerId0 = season.episodes.length ? ownerEntryIdOfEpisode(season.episodes[0].id) : null;
+          askRemoval(L3(`Mindestens eine Folge wurde mehrfach gesehen (bis zu ${max}×). Trotzdem zurücksetzen?`,
+                        `At least one episode was watched several times (up to ${max}×). Reset anyway?`,
+                        `Au moins un épisode a été vu plusieurs fois (jusqu’à ${max} fois). Réinitialiser quand même ?`),
+                     () => toggleSeasonWatched(season, true),
+                     () => rerenderAfterWatchChange(ownerId0));
+          return;
+        }
+      }
       if (allDone) {
         state.watched = state.watched.filter((id) => !epIds.includes(id));
       } else {
@@ -16557,7 +16765,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
             watchedMovies += 1;
             watchedMinutes += mins;
             totalWatchMinutes += mins * getViews(entry.id);
-            totalMovieViews += getViews(entry.id);
+            if (!entry.extendedOf) totalMovieViews += getViews(entry.id);
           } else {
             remainingMinutes += mins;
           }
@@ -17460,6 +17668,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
     }
 
     function render() {
+      if (normalizeAddons()) saveState();
       updateProgressHeader();
       renderCategoryButtons();
       renderEntries();
@@ -17632,7 +17841,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
             const active = sel.includes(f.id);
             const count = MASTER_ENTRIES.filter((en) => (f.test ? f.test(en.streaming || '') : !en.streaming)).length;
             const face = getStreamingBadgeHtml(f.test ? f.id : '');
-            return `<button type="button" data-stream="${f.id}" class="flex items-center justify-between gap-2 w-full text-left px-2.5 py-1.5 rounded-lg text-sm transition ${active ? 'bg-red-600/20 text-white' : 'text-slate-300 hover:bg-slate-800'}"><span class="flex items-center gap-2">${face}</span><span class="flex items-center gap-2"><span class="text-xs text-slate-500">${count === 0 ? '00' : count}</span>${active ? '<span class="text-red-400">✓</span>' : ''}</span></button>`;
+            return `<button type="button" data-stream="${f.id}" class="flex items-center justify-between gap-2 w-full text-left px-2.5 py-1.5 rounded-lg text-sm transition ${active ? 'bg-red-600/20 text-white' : 'text-slate-300 hover:bg-slate-800'}"><span class="flex items-center gap-2">${face}</span><span class="flex items-center gap-2"><span class="text-xs text-slate-500">${count}</span>${active ? '<span class="text-red-400">✓</span>' : ''}</span></button>`;
           }).join('');
         }
       }
