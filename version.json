@@ -1,21 +1,27 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "date": "2026-12-11",
   "notes": {
     "de": [
-      "Reihenfolgen-Knöpfe und Sprachwechsel reagieren deutlich schneller.",
-      "Neuer Flammen-Effekt beim Fun-Fact-Button von First Steps („Flamme an“).",
-      "Winter Soldier hat den Button „Heil Hydra“, Endgame wieder den normalen Button."
+      "Neuer Nach-oben-Knopf unten rechts auf dem Handy.",
+      "Neue Sounds: Quack bei Howard the Duck, Zensurton beim F*ck-Button von Deadpool & Wolverine (der in Deadpool-Rot).",
+      "Neue Buttons bei Hulk (2003) „Hulk Smash“ und Black Panther: Wakanda Forever.",
+      "„Zurücksetzen“ steht beim Bewerten auf dem Handy neben dem Plus; Wischen zwischen den Fun Facts entfernt.",
+      "Fun Facts ergänzt und korrigiert, Besetzungen erweitert; Seite lädt schneller (kein externes Tailwind mehr)."
     ],
     "en": [
-      "Order buttons and language switch respond much faster.",
-      "New flame effect on the First Steps fun-fact button (“Flame on”).",
-      "Winter Soldier now has the “Hail Hydra” button; Endgame is back to the normal button."
+      "New back-to-top button at the bottom right on phones.",
+      "New sounds: a quack for Howard the Duck, a censor beep on the Deadpool & Wolverine F*ck button (now in Deadpool red).",
+      "New buttons for Hulk (2003) “Hulk Smash” and Black Panther: Wakanda Forever.",
+      "On phones “Reset” sits next to the plus when rating; swiping between fun facts removed.",
+      "Fun facts added and corrected, casts extended; page loads faster (no external Tailwind anymore)."
     ],
     "fr": [
-      "Les boutons d’ordre et le changement de langue réagissent beaucoup plus vite.",
-      "Nouvel effet de flammes sur le bouton fun fact de First Steps (« Flame on »).",
-      "Winter Soldier a le bouton « Vive l’Hydra » ; Endgame retrouve le bouton normal."
+      "Nouveau bouton de retour en haut en bas à droite sur mobile.",
+      "Nouveaux sons : un coin-coin pour Howard the Duck, un bip de censure sur le bouton F*ck de Deadpool & Wolverine (désormais rouge Deadpool).",
+      "Nouveaux boutons pour Hulk (2003) « Hulk Smash » et Black Panther : Wakanda Forever.",
+      "Sur mobile, « Réinitialiser » est à côté du plus lors de la notation ; le balayage entre les fun facts est supprimé.",
+      "Fun facts ajoutés et corrigés, distributions complétées ; la page charge plus vite (plus de Tailwind externe)."
     ]
   }
 }
