@@ -17052,17 +17052,17 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           saveState();
           renderFresh();
         });
-        if (cat.gift) {
-          /* Geschenk-Optik: grüner Button mit rotem Band (senkrecht + waagerecht) */
+        if (cat.gift && isActive) {
+          /* Geschenk-Optik (nur wenn ausgewählt): grüner Button mit rotem Band (senkrecht + waagerecht) */
           const band = (deg) => `linear-gradient(${deg}deg, transparent calc(50% - 2.5px), #dc2626 calc(50% - 2.5px), #dc2626 calc(50% + 2.5px), transparent calc(50% + 2.5px))`;
           btn.style.backgroundColor = '#15803d';
           btn.style.backgroundImage = `${band(90)}, ${band(0)}`;
           btn.style.borderColor = '#dc2626';
           btn.style.color = '#ffffff';
           btn.style.textShadow = '0 0 3px #052e16, 0 0 2px #052e16, 0 1px 1px #052e16';
-          btn.style.boxShadow = isActive ? '0 0 0 2px #ffffff' : 'none';
+          btn.style.boxShadow = '0 0 0 2px #ffffff';
           btn.style.fontWeight = '700';
-          if (isActive) {
+          {
             /* Schleife oben auf dem Geschenk-Button: absolut positioniert, verschiebt kein Layout */
             btn.style.position = 'relative';
             btn.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" width="30" height="16" viewBox="0 0 30 16" style="position:absolute;left:50%;bottom:calc(100% - 3px);transform:translateX(-50%);pointer-events:none;z-index:2;overflow:visible"><path d="M15 14 C 5 16 -1 6 5 2 C 10 -1 14 8 15 14 Z" fill="#15803d" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 14 C 25 16 31 6 25 2 C 20 -1 16 8 15 14 Z" fill="#15803d" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round"/><circle cx="15" cy="13" r="3.4" fill="#dc2626"/></svg>');
