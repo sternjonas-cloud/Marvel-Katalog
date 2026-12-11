@@ -1,27 +1,27 @@
 {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "date": "2026-12-11",
   "notes": {
     "de": [
-      "Neuer Nach-oben-Knopf unten rechts auf dem Handy.",
-      "Neue Sounds: Quack bei Howard the Duck, Zensurton beim F*ck-Button von Deadpool & Wolverine (der in Deadpool-Rot).",
-      "Neue Buttons bei Hulk (2003) „Hulk Smash“ und Black Panther: Wakanda Forever.",
-      "„Zurücksetzen“ steht beim Bewerten auf dem Handy neben dem Plus; Wischen zwischen den Fun Facts entfernt.",
-      "Fun Facts ergänzt und korrigiert, Besetzungen erweitert; Seite lädt schneller (kein externes Tailwind mehr)."
+      "Neues App-Icon: rotes Notizbuch mit geprägtem Stern.",
+      "Neu: The Daily Bugle Staffel 2 (TikTok) und Staffel 4 (zu Morbius), mit Beschreibungen; die bisherige Staffel 2 ist jetzt Staffel 3.",
+      "Reihenfolge angepasst: Serien der Erde 534834 vor den X-Men-Zeichentrickserien, Kingsman und Baymax im Block hinter Fantastic Four (2015).",
+      "Neue „Vorher sehen“-Empfehlungen bei X-Men: Zukunft ist Vergangenheit, Apocalypse und Dark Phoenix.",
+      "Zahlreiche Besetzungen, Sprecher, Links und Fun Facts ergänzt und korrigiert; Sound-Lautstärken angepasst."
     ],
     "en": [
-      "New back-to-top button at the bottom right on phones.",
-      "New sounds: a quack for Howard the Duck, a censor beep on the Deadpool & Wolverine F*ck button (now in Deadpool red).",
-      "New buttons for Hulk (2003) “Hulk Smash” and Black Panther: Wakanda Forever.",
-      "On phones “Reset” sits next to the plus when rating; swiping between fun facts removed.",
-      "Fun facts added and corrected, casts extended; page loads faster (no external Tailwind anymore)."
+      "New app icon: red notebook with an embossed star.",
+      "New: The Daily Bugle season 2 (TikTok) and season 4 (leading into Morbius), with descriptions; the former season 2 is now season 3.",
+      "Order adjusted: Earth-534834 series before the X-Men animated series; Kingsman and Baymax in block order after Fantastic Four (2015).",
+      "New “watch before” recommendations for X-Men: Days of Future Past, Apocalypse and Dark Phoenix.",
+      "Many casts, voice actors, links and fun facts added and corrected; sound volumes adjusted."
     ],
     "fr": [
-      "Nouveau bouton de retour en haut en bas à droite sur mobile.",
-      "Nouveaux sons : un coin-coin pour Howard the Duck, un bip de censure sur le bouton F*ck de Deadpool & Wolverine (désormais rouge Deadpool).",
-      "Nouveaux boutons pour Hulk (2003) « Hulk Smash » et Black Panther : Wakanda Forever.",
-      "Sur mobile, « Réinitialiser » est à côté du plus lors de la notation ; le balayage entre les fun facts est supprimé.",
-      "Fun facts ajoutés et corrigés, distributions complétées ; la page charge plus vite (plus de Tailwind externe)."
+      "Nouvelle icône : carnet rouge avec une étoile en relief.",
+      "Nouveau : The Daily Bugle saison 2 (TikTok) et saison 4 (vers Morbius), avec descriptions ; l’ancienne saison 2 devient la saison 3.",
+      "Ordre ajusté : séries de la Terre-534834 avant les séries animées X-Men ; Kingsman et Baymax en mode bloc après Fantastic Four (2015).",
+      "Nouvelles recommandations « à voir avant » pour X-Men : Days of Future Past, Apocalypse et Dark Phoenix.",
+      "De nombreuses distributions, voix, liens et fun facts ajoutés et corrigés ; volumes des sons ajustés."
     ]
   }
 }
