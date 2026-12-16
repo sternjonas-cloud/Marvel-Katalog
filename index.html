@@ -18744,9 +18744,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
       el.style.cssText = 'margin-top:6px;font-size:11px;opacity:.75';
       foot.appendChild(el);
     }
-    var d = '';
-    try { if (date) d = ' · ' + new Date(date + 'T12:00:00').toLocaleDateString(VL[l].loc, { day: '2-digit', month: '2-digit', year: 'numeric' }); } catch (e) {}
-    el.textContent = VL[l].v + ' ' + version + d;
+    el.textContent = VL[l].v + ' ' + version;
   }
   function showStoredVersion() {
     try {
