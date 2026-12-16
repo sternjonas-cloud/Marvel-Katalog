@@ -18729,9 +18729,37 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
     b.onclick = function () { box.remove(); };
     box.appendChild(h); box.appendChild(ul); box.appendChild(b); document.body.appendChild(box);
   }
+  /* Zeile unten im Fuß: aktueller Update-Stand (Version + Datum), auch offline aus dem zuletzt bekannten Stand */
+  var VL = {
+    de: { v: 'Update-Stand', loc: 'de-DE' },
+    en: { v: 'Version', loc: 'en-GB' },
+    fr: { v: 'Version', loc: 'fr-FR' }
+  };
+  function showVersionLine(version, date) {
+    if (!version) return;
+    var foot = document.querySelector('footer'); if (!foot) return;
+    var l = lang(), el = document.getElementById('app-version-line');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'app-version-line';
+      el.style.cssText = 'margin-top:6px;font-size:11px;opacity:.75';
+      foot.appendChild(el);
+    }
+    var d = '';
+    try { if (date) d = ' · ' + new Date(date + 'T12:00:00').toLocaleDateString(VL[l].loc, { day: '2-digit', month: '2-digit', year: 'numeric' }); } catch (e) {}
+    el.textContent = VL[l].v + ' ' + version + d;
+  }
+  function showStoredVersion() {
+    try {
+      var ver = localStorage.getItem('marvel-catalog-app-version'), dt = localStorage.getItem('marvel-catalog-app-date');
+      if (ver) showVersionLine(ver, dt);
+    } catch (e) {}
+  }
   function check() {
+    showStoredVersion();
     fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
       if (!v || !v.version) return;
+      try { localStorage.setItem('marvel-catalog-app-date', v.date || ''); } catch (e) {}
+      showVersionLine(v.version, v.date);
       var seen = null; try { seen = localStorage.getItem('marvel-catalog-app-version'); } catch (e) {}
       try { localStorage.setItem('marvel-catalog-app-version', v.version); } catch (e) {}
       if (seen && seen !== v.version) showNote(v);
