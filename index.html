@@ -16160,7 +16160,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
         await pcSleep(700);
       } else {
         const starts = preStarts;
-        const rest = 480 - (performance.now() - bigT0); // erst nach dem zweiten Krallenschnitt (startet bei 330 ms) zerfallen lassen
+        const rest = 620 - (performance.now() - bigT0); // zweite Kralle startet bei 330 ms und sitzt nach ca. 540 ms – erst danach zerfallen lassen
         if (rest > 0) await pcSleep(rest);
         starts.forEach((go) => go());
         box.style.visibility = 'hidden';
