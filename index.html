@@ -121,7 +121,7 @@
     .mn-pill{display:flex;align-items:center;gap:8px;padding:4px 14px;border-radius:999px;border:1px solid #334155;background:transparent;color:#94a3b8;font-size:13px;font-weight:500;cursor:pointer;transition:color .15s,border-color .15s}
     .mn-pill:hover{color:#fff;border-color:#64748b}
     .mn-pill svg{transition:transform .2s}
-    .mn-active{text-align:center;font-size:13px;color:#94a3b8}
+    .mn-active{flex:1;min-width:0;text-align:right;font-size:13px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .mn-active b{color:#e2e8f0;font-weight:600}
     #menu-scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s}
     #side-menu{position:fixed;top:0;bottom:0;left:0;z-index:50;width:min(340px,88vw);box-sizing:border-box;overflow-y:auto;background:#0f172a;border-right:1px solid #1e293b;box-shadow:0 0 40px rgba(0,0,0,.6);padding:16px;transform:translateX(-100%);transition:transform .2s}
@@ -300,9 +300,9 @@
       <div id="category-filters" class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
         <!-- Buttons werden dynamisch verwaltet -->
       </div>
-      <div id="earth-active-line" class="hidden mn-active"><span>Aktiv:</span> <b id="earth-active-name"></b></div>
       <div id="earth-toggle-row" class="mn-earth-row">
-        <span class="mn-line"></span>
+        <span id="earth-left-line" class="mn-line"></span>
+        <div id="earth-active-line" class="hidden mn-active"><span>Aktiv:</span> <b id="earth-active-name"></b></div>
         <button id="btn-toggle-earths" type="button" class="mn-pill">
           <svg id="earth-toggle-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l4-4 4 4"/></svg>
           <span id="earth-toggle-label">Erden einklappen</span>
@@ -14634,11 +14634,11 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         { required: true, label: 'Avengers: Age of Ultron' }
       ],
       'ant-man-2015': [
-        { required: false, label: 'WHIH Newsfront – Staffel 1' },
-        { required: false, label: 'Marvel One-Shot: Agent Carter' },
         { required: false, label: 'Iron Man 2' },
+        { required: false, label: 'Marvel One-Shot: Agent Carter' },
         { required: false, label: 'Captain America: The Return of the First Avenger (Winter Soldier)' },
-        { required: false, label: 'Avengers: Age of Ultron' }
+        { required: false, label: 'Avengers: Age of Ultron' },
+        { required: false, label: 'WHIH Newsfront – Staffel 1' }
       ],
       'thor-2011': [
         { required: false, label: 'Marvel One-Shot: Etwas Lustiges geschah auf dem Weg zu Thors Hammer' }
@@ -14707,21 +14707,21 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
       'kick-ass-1-2010': [],
       'captain-america-first-avenger-2011': [],
       'captain-america-winter-soldier-2014': [
+        { required: false, label: 'Iron Man 2' },
         { required: true, label: 'Captain America: The First Avenger' },
-        { required: true, label: 'The Avengers' },
-        { required: false, label: 'Iron Man 2' }
+        { required: true, label: 'The Avengers' }
       ],
       'avengers-1-2012': [
         { required: true, label: 'Iron Man' },
         { required: true, label: 'Der unglaubliche Hulk' },
         { required: true, label: 'Iron Man 2' },
-        { required: true, label: 'Captain America: The First Avenger' },
-        { required: true, label: 'Thor' }
+        { required: true, label: 'Thor' },
+        { required: true, label: 'Captain America: The First Avenger' }
       ],
       'avengers-2-2015': [
+        { required: false, label: 'Captain America: The First Avenger' },
         { required: true, label: 'The Avengers' },
-        { required: true, label: 'Captain America: The Return of the First Avenger (Winter Soldier)' },
-        { required: false, label: 'Captain America: The First Avenger' }
+        { required: true, label: 'Captain America: The Return of the First Avenger (Winter Soldier)' }
       ],
       'mib-3-2012': [
         { required: true, label: 'Men in Black' },
@@ -14765,8 +14765,8 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
       ],
       'venom-2018': [],
       'thor-ragnarok-2017': [
-        { required: true, label: 'Avengers: Age of Ultron' },
-        { required: false, label: 'The Avengers' }
+        { required: false, label: 'The Avengers' },
+        { required: true, label: 'Avengers: Age of Ultron' }
       ],
       'avengers-infinity-war-2018': [
         { required: true, label: 'The First Avenger: Civil War' },
@@ -14783,9 +14783,9 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
       ],
       'avengers-endgame-2019': [
         { required: true, label: 'Iron Man' },
-        { required: false, label: 'Iron Man 3' },
         { required: true, label: 'Captain America: The First Avenger' },
         { required: true, label: 'The Avengers' },
+        { required: false, label: 'Iron Man 3' },
         { required: true, label: 'Captain America: The Return of the First Avenger (Winter Soldier)' },
         { required: true, label: 'Guardians of the Galaxy' },
         { required: true, label: 'Avengers: Age of Ultron' },
@@ -14799,15 +14799,15 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
       ],
       'guardians-2-2017': [
         { required: true, label: 'Guardians of the Galaxy' },
-        { required: false, label: 'Ich bin Groot – Staffel 1 & 2' },
-        { required: false, label: 'The First Avenger: Civil War' }
+        { required: false, label: 'The First Avenger: Civil War' },
+        { required: false, label: 'Ich bin Groot – Staffel 1 & 2' }
       ],
       'captain-america-civil-war-2016': [
+        { required: false, label: 'The Avengers' },
+        { required: false, label: 'Iron Man 3' },
         { required: true, label: 'Captain America: The Return of the First Avenger (Winter Soldier)' },
         { required: true, label: 'Avengers: Age of Ultron' },
-        { required: true, label: 'Ant-Man' },
-        { required: false, label: 'The Avengers' },
-        { required: false, label: 'Iron Man 3' }
+        { required: true, label: 'Ant-Man' }
       ],
       'ant-man-quantumania-2023': [
         { required: true, label: 'Ant-Man' },
@@ -14839,8 +14839,8 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         { required: true, label: 'Shang-Chi and the Legend of the Ten Rings' }
       ],
       'thor-love-and-thunder-2022': [
-        { required: true, label: 'Avengers: Endgame' },
-        { required: false, label: 'Team Thor – Teil 1' }
+        { required: false, label: 'Team Thor – Teil 1' },
+        { required: true, label: 'Avengers: Endgame' }
       ],
       'ironheart-2025': [
         { required: true, label: 'Black Panther: Wakanda Forever' }
@@ -14880,21 +14880,21 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         { required: false, label: 'The Guardians of the Galaxy Holiday Special' }
       ],
       'wandavision-2021': [
-        { required: true, label: 'Avengers: Age of Ultron' },
-        { required: true, label: 'Avengers: Infinity War' },
-        { required: true, label: 'Captain Marvel' },
-        { required: true, label: 'Avengers: Endgame' },
         { required: false, label: 'Captain America: The Return of the First Avenger (Winter Soldier)' },
+        { required: false, label: 'X-Men: Zukunft ist Vergangenheit' },
+        { required: true, label: 'Avengers: Age of Ultron' },
         { required: false, label: 'The First Avenger: Civil War' },
+        { required: true, label: 'Avengers: Infinity War' },
         { required: false, label: 'Ant-Man and the Wasp' },
-        { required: false, label: 'X-Men: Zukunft ist Vergangenheit' }
+        { required: true, label: 'Captain Marvel' },
+        { required: true, label: 'Avengers: Endgame' }
       ],
       'falcon-winter-soldier-2021': [
+        { required: false, label: 'Captain America: The First Avenger' },
         { required: true, label: 'Captain America: The Return of the First Avenger (Winter Soldier)' },
         { required: true, label: 'The First Avenger: Civil War' },
         { required: true, label: 'Black Panther (besonders die End-Credit-Szene)' },
-        { required: true, label: 'Avengers: Endgame' },
-        { required: false, label: 'Captain America: The First Avenger' }
+        { required: true, label: 'Avengers: Endgame' }
       ],
       'loki-s1-2021': [
         { required: true, label: 'Thor' },
@@ -14925,13 +14925,13 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         { required: true, label: 'The Amazing Spider-Man' },
         { required: true, label: 'The Amazing Spider-Man 2: Rise of Electro' },
         { required: true, label: 'The First Avenger: Civil War' },
+        { required: false, label: 'Doctor Strange' },
         { required: true, label: 'Spider-Man: Homecoming' },
         { required: false, label: 'Avengers: Infinity War' },
+        { required: false, label: 'Avengers: Endgame' },
         { required: true, label: 'Spider-Man: Far From Home' },
         { required: false, label: 'The Daily Bugle – Staffel 1' },
-        { required: false, label: 'Venom: Let There Be Carnage' },
-        { required: false, label: 'Avengers: Endgame' },
-        { required: false, label: 'Doctor Strange' }
+        { required: false, label: 'Venom: Let There Be Carnage' }
       ],
       'spiderman-no-way-home-more-fun-stuff-2022': [
         { required: true, label: 'Spider-Man' },
@@ -14940,13 +14940,13 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         { required: true, label: 'The Amazing Spider-Man' },
         { required: true, label: 'The Amazing Spider-Man 2: Rise of Electro' },
         { required: true, label: 'The First Avenger: Civil War' },
+        { required: false, label: 'Doctor Strange' },
         { required: true, label: 'Spider-Man: Homecoming' },
         { required: false, label: 'Avengers: Infinity War' },
+        { required: false, label: 'Avengers: Endgame' },
         { required: true, label: 'Spider-Man: Far From Home' },
         { required: false, label: 'The Daily Bugle – Staffel 1' },
-        { required: false, label: 'Venom: Let There Be Carnage' },
-        { required: false, label: 'Avengers: Endgame' },
-        { required: false, label: 'Doctor Strange' }
+        { required: false, label: 'Venom: Let There Be Carnage' }
       ],
       'spiderman-no-way-home-more-fun-stuff-einschub-2022': [
         { required: true, label: 'Spider-Man' },
@@ -14955,13 +14955,13 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         { required: true, label: 'The Amazing Spider-Man' },
         { required: true, label: 'The Amazing Spider-Man 2: Rise of Electro' },
         { required: true, label: 'The First Avenger: Civil War' },
+        { required: false, label: 'Doctor Strange' },
         { required: true, label: 'Spider-Man: Homecoming' },
         { required: false, label: 'Avengers: Infinity War' },
+        { required: false, label: 'Avengers: Endgame' },
         { required: true, label: 'Spider-Man: Far From Home' },
         { required: false, label: 'The Daily Bugle – Staffel 1' },
-        { required: false, label: 'Venom: Let There Be Carnage' },
-        { required: false, label: 'Avengers: Endgame' },
-        { required: false, label: 'Doctor Strange' }
+        { required: false, label: 'Venom: Let There Be Carnage' }
       ],
       'hawkeye-p1-2021': [
         { required: true, label: 'The Avengers' },
@@ -14996,8 +14996,8 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         { required: true, label: 'Avengers: Endgame' },
         { required: true, label: 'WandaVision' },
         { required: true, label: 'Ms. Marvel' },
-        { required: true, label: 'Secret Invasion' },
-        { required: false, label: 'Thor: Love and Thunder' }
+        { required: false, label: 'Thor: Love and Thunder' },
+        { required: true, label: 'Secret Invasion' }
       ],
       'agatha-all-along-2024': [
         { required: true, label: 'WandaVision' },
@@ -15032,20 +15032,20 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         { required: false, label: 'Blade' },
         { required: false, label: 'X-Men' },
         { required: false, label: 'X-Men 2' },
-        { required: false, label: 'Fantastic Four' },
         { required: false, label: 'Elektra' },
+        { required: false, label: 'Fantastic Four' },
         { required: false, label: 'Iron Man 2' },
         { required: false, label: 'Avengers: Age of Ultron' },
-        { required: false, label: 'Avengers: Endgame' },
         { required: true, label: 'Logan – The Wolverine' },
         { required: true, label: 'Deadpool 2' },
+        { required: false, label: 'Avengers: Endgame' },
         { required: true, label: 'Loki – Staffel 1 & 2' }
       ],
       'spider-man-brand-new-day-2026': [
         { required: false, label: 'The Avengers' },
         { required: false, label: 'Spider-Man: Homecoming' },
-        { required: false, label: 'Spider-Man: Far From Home' },
         { required: false, label: 'Avengers: Endgame' },
+        { required: false, label: 'Spider-Man: Far From Home' },
         { required: true, label: 'Spider-Man: No Way Home' },
         { required: true, label: 'Thunderbolts*' },
         { required: true, label: 'The Punisher: One Last Kill' }
@@ -15059,40 +15059,41 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         { required: true, label: 'Spider-Man: Brand New Day' }
       ],
       'visionquest-2026': [
-        { required: true, label: 'Avengers: Endgame' },
-        { required: true, label: 'WandaVision' },
-        { required: true, label: 'Doctor Strange in the Multiverse of Madness' },
-        { required: true, label: 'Agatha All Along' },
-        { required: true, label: 'Avengers: Age of Ultron' },
         { required: false, label: 'Iron Man' },
         { required: false, label: 'Iron Man 2' },
         { required: false, label: 'Iron Man 3' },
-        { required: false, label: 'Spider-Man: Far From Home' }
+        { required: true, label: 'Avengers: Age of Ultron' },
+        { required: true, label: 'Avengers: Infinity War' },
+        { required: true, label: 'Avengers: Endgame' },
+        { required: false, label: 'Spider-Man: Far From Home' },
+        { required: true, label: 'WandaVision' },
+        { required: true, label: 'Doctor Strange in the Multiverse of Madness' },
+        { required: true, label: 'Agatha All Along' }
       ],
       'avengers-doomsday-2026': [
         { required: true, label: 'X-Men' },
         { required: true, label: 'X-Men 2' },
         { required: true, label: 'Captain America: The First Avenger' },
         { required: true, label: 'The Avengers' },
+        { required: false, label: 'X-Men: Zukunft ist Vergangenheit' },
         { required: true, label: 'Avengers: Infinity War' },
-        { required: true, label: 'Avengers: Endgame (Encore Re-Release)' },
         { required: true, label: 'Loki – Staffel 1 & 2' },
+        { required: false, label: 'Black Widow' },
         { required: true, label: 'Shang-Chi and the Legend of the Ten Rings' },
+        { required: false, label: 'Hawkeye' },
         { required: true, label: 'Spider-Man: No Way Home' },
         { required: true, label: 'Doctor Strange in the Multiverse of Madness' },
+        { required: false, label: 'Ms. Marvel' },
         { required: true, label: 'Black Panther: Wakanda Forever' },
+        { required: false, label: 'Ant-Man and the Wasp: Quantumania' },
+        { required: false, label: 'The Marvels' },
         { required: true, label: 'Deadpool & Wolverine' },
         { required: true, label: 'Captain America: Brave New World' },
         { required: true, label: 'Thunderbolts*' },
         { required: true, label: 'The Fantastic Four: First Steps' },
-        { required: true, label: 'VisionQuest (besonders die Credit-Szene)' },
-        { required: false, label: 'X-Men: Zukunft ist Vergangenheit' },
-        { required: false, label: 'Black Widow' },
-        { required: false, label: 'Hawkeye' },
-        { required: false, label: 'Ms. Marvel' },
-        { required: false, label: 'Ant-Man and the Wasp: Quantumania' },
-        { required: false, label: 'The Marvels' },
-        { required: false, label: 'Spider-Man: Brand New Day' }
+        { required: false, label: 'Spider-Man: Brand New Day' },
+        { required: true, label: 'Avengers: Endgame (Encore Re-Release)' },
+        { required: true, label: 'VisionQuest (besonders die Credit-Szene)' }
       ]
     };
 
@@ -18406,6 +18407,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           if (earthArrow) earthArrow.style.transform = state.earthsCollapsed ? 'rotate(180deg)' : '';
           btnToggleEarths.setAttribute('aria-expanded', String(!state.earthsCollapsed));
           if (earthLine) earthLine.classList.toggle('hidden', !state.earthsCollapsed);
+          const leftLine = document.getElementById('earth-left-line'); if (leftLine) leftLine.classList.toggle('hidden', !!state.earthsCollapsed);
           if (earthName) {
             const cat = CATEGORIES.find((c) => c.id === state.category) || CATEGORIES[0];
             if (earthName.dataset.catId !== cat.id) {
@@ -18425,7 +18427,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           const rootEl = document.documentElement;
           const cont = earthFilters;
           const collapsing = !state.earthsCollapsed;
-          const phone = window.innerWidth < 640;   /* Handy: bleibt wie bisher – sofort, Button wird festgehalten. Die Animation und die Zwei-Hälften-Regel gelten nur am PC/Tablet. */
+          const phone = window.innerWidth < 640 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);   /* Handy: bleibt wie bisher – sofort, Button wird festgehalten. Die Animation und die Zwei-Hälften-Regel gelten nur am PC/Tablet. */
           const reduce = phone || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
           const top0 = btnToggleEarths.getBoundingClientRect().top;
           const y0 = window.scrollY;
@@ -18451,7 +18453,6 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           const finish = () => {
             cont.style.height = ''; cont.style.overflow = ''; cont.style.transition = '';
             cont.style.paddingTop = ''; cont.style.borderTopWidth = ''; cont.style.marginTop = ''; cont.style.opacity = '';
-            if (earthLine) { earthLine.style.opacity = ''; earthLine.style.height = ''; earthLine.style.marginTop = ''; earthLine.style.overflow = ''; }
             if (collapsing) pin(); else if (Math.abs(window.scrollY - y0) > 1) window.scrollTo({ top: y0, left: 0, behavior: 'instant' });
             const yEnd = window.scrollY;
             earthAnimBusy = false;
@@ -18473,14 +18474,6 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           }
           const cs = getComputedStyle(cont);
           const padTop = parseFloat(cs.paddingTop) || 0, borW = parseFloat(cs.borderTopWidth) || 0, marTop = parseFloat(cs.marginTop) || 0;
-          /* „Aktiv: …“-Zeile wächst beim Zuklappen von 0 auf ihre Höhe (und schrumpft beim Aufklappen), damit am Ende nichts nachspringt */
-          let lineH = 0, lineMt = 0;
-          if (earthLine) {
-            if (!collapsing) earthLine.classList.remove('hidden');
-            lineH = earthLine.offsetHeight; lineMt = parseFloat(getComputedStyle(earthLine).marginTop) || 0;
-            earthLine.style.overflow = 'hidden';
-            if (collapsing) { earthLine.style.height = '0px'; earthLine.style.marginTop = '0px'; earthLine.style.opacity = '0'; }
-          }
           cont.style.overflow = 'hidden';
           cont.style.height = from + 'px';
           void cont.offsetHeight;
@@ -18494,17 +18487,12 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
             cont.style.paddingTop = (padTop * vis) + 'px';
             cont.style.borderTopWidth = (borW * vis) + 'px';
             cont.style.marginTop = (marTop * vis) + 'px';
-            if (earthLine) {
-              earthLine.style.height = (lineH * (1 - vis)) + 'px';
-              earthLine.style.marginTop = (lineMt * (1 - vis)) + 'px';
-            }
             /* Erden blenden aus bzw. ein, statt angeschnitten zu werden; „Aktiv: …“ blendet beim Zuklappen dafür ein */
             cont.style.opacity = String(Math.max(0, Math.min(1, collapsing ? 1 - e * 1.7 : e * 1.7)));
-            if (earthLine) earthLine.style.opacity = String(Math.max(0, Math.min(1, collapsing ? e * 1.4 : 1 - e * 1.7)));
             if (collapsing) pin();
             if (p < 1) requestAnimationFrame(step);
             else {
-              if (collapsing) cont.classList.add('hidden'); else if (earthLine) earthLine.classList.add('hidden');
+              if (collapsing) cont.classList.add('hidden');
               finish();
             }
           };
