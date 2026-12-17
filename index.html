@@ -111,6 +111,23 @@
     .mn-ignpill:hover{color:#fff;border-color:#64748b}
     .mn-ignpill.on{color:#fcd34d;border-color:#b45309}
     .mn-eye{width:14px;height:14px;flex:none}
+    /* Bourbon-Szene im Doomsday-Fun-Fact (neben „Alles klar“) */
+    .bq-wrap{position:absolute;transform-origin:0 100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .bq-wrap svg{display:block;overflow:visible}
+    .bq-bt,.bq-gl,.bq-stream{position:absolute}
+    .bq-bt{transform-origin:50% var(--bq-oy)}
+    .bq-stream{width:2.5px;height:0;background:linear-gradient(#e08a14,#b45309);border-radius:2px;opacity:0;z-index:2}
+    .bq-liq{transform-origin:50% 100%;transform:scaleY(0)}
+    .bq-wrap.on .bq-bt{animation:bqTilt 3.2s cubic-bezier(.45,.05,.25,1) forwards}
+    .bq-wrap.on .bq-stream{animation:bqStrm 3.2s linear forwards}
+    .bq-wrap.on .bq-liq{animation:bqFill 3.2s ease-out forwards}
+    .bq-wrap.on .bq-blq{animation:bqEmpty 3.2s ease-out forwards}
+    .bq-wrap.on .bq-cap{animation:bqCap 3.2s linear forwards}
+    @keyframes bqTilt{0%{transform:translate(0,0) rotate(0)}22%{transform:translate(var(--bq-dx),0) rotate(var(--bq-ang))}80%{transform:translate(var(--bq-dx),0) rotate(var(--bq-ang))}100%{transform:translate(0,0) rotate(0)}}
+    @keyframes bqStrm{0%,20%{height:0;opacity:0}24%{height:var(--bq-sh);opacity:.95}68%{height:var(--bq-sh);opacity:.95}74%{height:var(--bq-sh);opacity:0}100%{height:var(--bq-sh);opacity:0}}
+    @keyframes bqFill{0%,22%{transform:scaleY(0)}70%,100%{transform:scaleY(1)}}
+    @keyframes bqEmpty{0%,22%{transform:translateY(0)}70%,100%{transform:translateY(5px)}}
+    @keyframes bqCap{0%,6%{opacity:1}12%{opacity:0}92%{opacity:0}98%,100%{opacity:1}}
     .mn-restoreall{display:block;margin:10px 0 0;padding:5px 14px;border-radius:999px;border:1px solid #b45309;background:transparent;color:#fcd34d;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
     .mn-restoreall:hover{background:rgba(180,83,9,.2)}
     .mn-restoreall.sure{background:#b45309;color:#fff}
@@ -7264,6 +7281,7 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         comboOrder: 90,
         chronoOrder: 163,
         blockOrder: 175,
+        funFactDecor: 'bourbon',
         phaseTag: 'Phase 6',
         categories: ['mcu', 'xmen', 'raimi'],
         earth: 'Earth-616 • Earth-828 • Earth-10005 • Earth-96283',
@@ -15364,7 +15382,60 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
 
     const CAT_PEEK_SVG = '<span class="cat-peek" aria-hidden="true"><svg viewBox="0 0 100 46"><path class="cat-tail" d="M84 42 Q104 40 98 56 Q96 62 90 60" fill="none" stroke="#f2a24f" stroke-width="6" stroke-linecap="round"/><path d="M10 46 Q8 26 32 24 L70 24 Q92 26 90 46 Z" fill="#f2a24f"/><path d="M56 25 L58 33 M65 25 L67 33 M74 26 L76 34" stroke="#d77f26" stroke-width="3" stroke-linecap="round"/><path d="M16 16 L18 3 L28 11 Z M38 11 L48 3 L50 16 Z" fill="#f2a24f"/><path d="M19 12 L19.5 7 L24 11 Z M42 11 L46 7 L47 12 Z" fill="#f4a9a0"/><ellipse cx="33" cy="22" rx="18" ry="14" fill="#f2a24f"/><path d="M33 8 L33 13 M27 9 L28 14 M39 9 L38 14" stroke="#d77f26" stroke-width="2.2" stroke-linecap="round"/><g class="cat-eyes"><ellipse cx="26" cy="21" rx="3.6" ry="4" fill="#d8e86a"/><ellipse cx="40" cy="21" rx="3.6" ry="4" fill="#d8e86a"/><ellipse cx="26" cy="21" rx="1.2" ry="3.4" fill="#1b1b1b"/><ellipse cx="40" cy="21" rx="1.2" ry="3.4" fill="#1b1b1b"/></g><path d="M31 27 L35 27 L33 29.5 Z" fill="#e58a8a"/><path d="M33 29.5 Q30 33 27 31 M33 29.5 Q36 33 39 31" fill="none" stroke="#8a4b1a" stroke-width="1" stroke-linecap="round"/><path d="M18 27 L9 25 M18 30 L9 31 M48 27 L57 25 M48 30 L57 31" stroke="#fff6e8" stroke-width="0.9" stroke-linecap="round"/><ellipse cx="26" cy="46" rx="7" ry="4.2" fill="#f7b565"/><ellipse cx="42" cy="46" rx="7" ry="4.2" fill="#f7b565"/></svg></span>';
     const SHAWARMA_BTN_SVG = '<svg width="240" height="78" viewBox="0 0 260 84" style="display:block;max-width:100%;overflow:visible" aria-hidden="true"><defs><linearGradient id="shwT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1cf8e"/><stop offset="1" stop-color="#d9a35a"/></linearGradient><linearGradient id="shwF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset=".45" stop-color="#94a3b8"/><stop offset=".7" stop-color="#e2e8f0"/><stop offset="1" stop-color="#9aa8bb"/></linearGradient></defs><path d="M8 12C8 8 12 6 18 6H198L230 80H18C12 80 8 76 8 70Z" fill="url(#shwT)" stroke="#b9803c" stroke-width="2"/><path d="M110 13H184" stroke="#fff3d6" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path d="M8 12C8 8 12 6 18 6H84L92 14L84 22L94 30L84 38L94 46L84 54L94 62L84 70L92 78L84 80H18C12 80 8 76 8 70Z" fill="url(#shwF)" stroke="#64748b" stroke-width="1.5"/><g stroke="#475569" stroke-opacity=".4" stroke-width="1.5" stroke-linecap="round" fill="none"><path d="M18 10V76M30 8V78M42 10L40 76M54 8L52 78M66 10L64 76M78 8L76 78"/></g><path d="M14 12C22 30 12 52 20 74" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" fill="none" stroke-linecap="round"/><g transform="rotate(-23.4 214 43)"><ellipse cx="214" cy="43" rx="14" ry="40.4" fill="#f6e3b8" stroke="#b9803c" stroke-width="2"/><ellipse cx="214" cy="43" rx="11" ry="34" fill="#4ca85a"/><ellipse cx="214" cy="43" rx="8" ry="26" fill="#8a4a22"/><ellipse cx="215" cy="41" rx="4.5" ry="14" fill="#f6e3b8"/><circle cx="213" cy="24" r="3.8" fill="#e5483a"/><circle cx="216" cy="62" r="3.8" fill="#e5483a"/><path d="M211 36c3-4 7-3 8 1s-1 10-5 12" fill="none" stroke="#fffaf0" stroke-width="2.5" stroke-linecap="round"/></g></svg>';
+    function removeWbDecor() {
+      const old = document.getElementById('wb-decor');
+      if (old) { if (old._ro) old._ro.disconnect(); old.remove(); }
+    }
+    function mountBourbonDecor() {
+      removeWbDecor();
+      const ok = document.getElementById('btn-ok-wb-modal');
+      const footer = ok && ok.parentElement;
+      if (!ok || !footer) return;
+      footer.style.position = 'relative';
+      const AMB = '#b45309', STR = '#f59e0b', LBL = '#f6ecd2', ORN = '#a9812f';
+      const BODY = 'M13 9h8v7c0 2.4 1 3.2 4 4.2 4 1.4 6 2.6 6 7V52a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V27.2c0-4.4 2-5.6 6-7 3-1 4-1.8 4-4.2z';
+      const BW = 34, BH = 58, PY = 28, MOUTH = 9, NW = 4, DX = 9, ANG = 62, rad = ANG * Math.PI / 180;
+      const base = 76, bl = 8, bt = base - BH, px = bl + BW / 2, py = bt + PY, dy = MOUTH - PY;
+      const lipX = px + DX + NW * Math.cos(rad) - dy * Math.sin(rad), lipY = py + NW * Math.sin(rad) + dy * Math.cos(rad);
+      const gLeft = Math.round(lipX - 9), gTop = Math.round(base - 27.7);
+      const W = gLeft + 34, H = base + 6, sh = Math.round(gTop + 20 - lipY);
+      const bottle = '<svg width="' + BW + '" height="' + BH + '" viewBox="0 0 ' + BW + ' ' + BH + '"><clipPath id="bqBc"><path d="' + BODY + '"/></clipPath>'
+        + '<path d="' + BODY + '" fill="#fff" fill-opacity=".05"/>'
+        + '<g clip-path="url(#bqBc)"><g class="bq-blq"><rect x="0" y="22" width="34" height="40" fill="#d97706" fill-opacity=".82"/><rect x="0" y="22" width="34" height="1.6" fill="#fbbf24" fill-opacity=".5"/></g></g>'
+        + '<path d="' + BODY + '" fill="none" stroke="' + STR + '" stroke-width="1.3" stroke-linejoin="round"/>'
+        + '<rect x="4.4" y="30" width="25.2" height="22" rx="1.4" fill="' + LBL + '"/><path d="M8 34h18M8 48.6h18" stroke="' + ORN + '" stroke-width="1.2" stroke-linecap="round"/>'
+        + '<circle cx="17" cy="41.4" r="4.2" fill="none" stroke="' + ORN + '" stroke-width="1.1"/><circle cx="17" cy="41.4" r="1.6" fill="' + ORN + '"/>'
+        + '<path d="M5.4 22v30" stroke="#fff" stroke-opacity=".3" stroke-width="1.4" stroke-linecap="round"/>'
+        + '<g class="bq-cap"><rect x="12.4" y="1" width="9.2" height="8.4" rx="1.8" fill="#8b5a2b"/><path d="M13 4.2h8M13 6.6h8" stroke="#5e3b17" stroke-width=".7"/></g></svg>';
+      const glass = '<svg width="30" height="30" viewBox="0 0 30 30"><clipPath id="bqGc"><path d="M4.5 4h21l-2 21.5a2.4 2.4 0 0 1-2.4 2.2H8.9a2.4 2.4 0 0 1-2.4-2.2z"/></clipPath>'
+        + '<g clip-path="url(#bqGc)"><rect class="bq-liq" x="4" y="8" width="22" height="21" fill="#d97706" fill-opacity=".92"/></g>'
+        + '<path d="M4.5 4h21l-2 21.5a2.4 2.4 0 0 1-2.4 2.2H8.9a2.4 2.4 0 0 1-2.4-2.2z" fill="#fff" fill-opacity=".05" stroke="' + STR + '" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+      const wrap = document.createElement('div');
+      wrap.id = 'wb-decor';
+      wrap.className = 'bq-wrap';
+      wrap.setAttribute('aria-hidden', 'true');
+      wrap.style.cssText = 'width:' + W + 'px;height:' + H + 'px;--bq-ang:' + ANG + 'deg;--bq-sh:' + sh + 'px;--bq-dx:' + DX + 'px;--bq-oy:' + PY + 'px';
+      wrap.innerHTML = '<div class="bq-bt" style="left:' + bl + 'px;top:' + bt + 'px;width:' + BW + 'px;height:' + BH + 'px">' + bottle + '</div>'
+        + '<div class="bq-stream" style="left:' + (lipX - 1.2).toFixed(1) + 'px;top:' + lipY.toFixed(1) + 'px"></div>'
+        + '<div class="bq-gl" style="left:' + gLeft + 'px;top:' + gTop + 'px;width:30px;height:30px">' + glass + '</div>';
+      footer.appendChild(wrap);
+      wrap.addEventListener('click', () => { wrap.classList.remove('on'); void wrap.offsetWidth; wrap.classList.add('on'); });
+      // „Alles klar“ bleibt mittig: die Szene steht absolut rechts daneben, Standlinie = Unterkante des Buttons
+      const place = () => {
+        if (!wrap.isConnected || !ok.offsetWidth) return;
+        const sc = footer.clientWidth < 360 ? 0.62 : 0.72;
+        const left = ok.offsetLeft + ok.offsetWidth + 12;
+        const bottomEdge = footer.clientHeight - (ok.offsetTop + ok.offsetHeight);
+        wrap.style.transform = 'scale(' + sc + ')';
+        wrap.style.left = left + 'px';
+        wrap.style.bottom = (bottomEdge - (H - base) * sc) + 'px';
+        wrap.style.visibility = (left + W * sc > footer.clientWidth - 4) ? 'hidden' : '';
+      };
+      place(); requestAnimationFrame(place); setTimeout(place, 120);
+      if (window.ResizeObserver) { const ro = new ResizeObserver(place); ro.observe(footer); wrap._ro = ro; }
+    }
     function setWbOkLabel(text, color, skin) {
+      removeWbDecor();
       const ok = document.getElementById('btn-ok-wb-modal');
       if (ok) ok.style.visibility = '';
       if (ok && ok.getAnimations) ok.getAnimations().forEach((an) => { try { an.cancel(); } catch (err) {} });
@@ -15854,11 +15925,13 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         listEl._fitFacts = fit;
       }
       modal.classList.remove('hidden');
+      if (entry.funFactDecor === 'bourbon') mountBourbonDecor();
       if (listEl._fitFacts) { listEl._fitFacts(); requestAnimationFrame(listEl._fitFacts); listEl._fitFacts = null; }
       lockPageScroll(true);
     }
 
     function openWatchBeforeModal(entryId) {
+      removeWbDecor();
       const entry = MASTER_ENTRIES.find((e) => e.id === entryId);
       let list = WATCH_BEFORE_RECOMMENDATIONS[entryId];
       wbModalIsFunFact = false;
@@ -16552,6 +16625,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
 
     function closeWatchBeforeModal() {
       activeWatchBeforeEntryId = null;
+      if (typeof removeWbDecor === 'function') removeWbDecor();
       const modal = document.getElementById('watch-before-modal');
       if (modal) modal.classList.add('hidden');
       lockPageScroll(false);
