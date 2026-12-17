@@ -18417,16 +18417,25 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
         window.__applyEarthsUi = applyEarthsCollapsed;
         applyEarthsCollapsed();
         btnToggleEarths.addEventListener('click', () => {
-          /* Die Scroll-Position bleibt beim Ein-/Ausklappen unverändert: weder der Browser (Scroll-Anchoring) noch der Fokus des Buttons dürfen die Ansicht verschieben */
+          /* Zuklappen: der obere Teil rückt nach unten, der untere (Button + Katalog) bleibt an seiner Stelle im Bild.
+             Ausklappen: die Liste öffnet sich unter dem oberen Teil, die Scroll-Position bleibt unverändert. */
           const rootEl = document.documentElement;
           const y0 = window.scrollY;
+          const top0 = btnToggleEarths.getBoundingClientRect().top;
+          const collapsing = !state.earthsCollapsed;
           rootEl.style.overflowAnchor = 'none';
           state.earthsCollapsed = !state.earthsCollapsed;
           saveState();
           applyEarthsCollapsed();
-          if (Math.abs(window.scrollY - y0) > 1) window.scrollTo({ top: y0, left: 0, behavior: 'instant' });
+          if (collapsing) {
+            const shift = btnToggleEarths.getBoundingClientRect().top - top0;
+            if (Math.abs(shift) > 0.5) window.scrollBy({ top: shift, left: 0, behavior: 'instant' });
+          } else if (Math.abs(window.scrollY - y0) > 1) {
+            window.scrollTo({ top: y0, left: 0, behavior: 'instant' });
+          }
+          const y1 = window.scrollY;
           setTimeout(() => {
-            if (Math.abs(window.scrollY - y0) > 1) window.scrollTo({ top: y0, left: 0, behavior: 'instant' });
+            if (Math.abs(window.scrollY - y1) > 1) window.scrollTo({ top: y1, left: 0, behavior: 'instant' });
             rootEl.style.overflowAnchor = '';
           }, 250);
         });
@@ -19080,11 +19089,11 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
     var box = document.createElement('div');
     box.setAttribute('role', 'status');
     box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;max-width:min(92vw,460px);background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5);font:500 14px/1.45 Inter,system-ui,sans-serif';
-    var h = document.createElement('div'); h.style.cssText = 'font-weight:700;color:#fff;margin-bottom:4px'; h.textContent = T[l].title + ' ' + v.version;
+    var h = document.createElement('div'); h.style.cssText = 'font-weight:700;color:#fff;margin-bottom:4px;text-align:center'; h.textContent = T[l].title + ' ' + v.version;
     var ul = document.createElement('ul'); ul.style.cssText = 'margin:0 0 10px 18px;padding:0';
     notes.forEach(function (n) { var li = document.createElement('li'); li.textContent = n; ul.appendChild(li); });
     var b = document.createElement('button'); b.type = 'button'; b.textContent = T[l].ok;
-    b.style.cssText = 'background:#e23636;color:#fff;border:0;border-radius:9px;padding:7px 14px;font-weight:700;cursor:pointer';
+    b.style.cssText = 'display:block;margin:0 auto;background:#e23636;color:#fff;border:0;border-radius:9px;padding:7px 14px;font-weight:700;cursor:pointer';
     b.onclick = function () { box.remove(); };
     box.appendChild(h); box.appendChild(ul); box.appendChild(b); document.body.appendChild(box);
   }
