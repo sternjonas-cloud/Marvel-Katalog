@@ -18425,7 +18425,8 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           const rootEl = document.documentElement;
           const cont = earthFilters;
           const collapsing = !state.earthsCollapsed;
-          const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const phone = window.innerWidth < 640;   /* Handy: bleibt wie bisher – sofort, Button wird festgehalten. Die Animation und die Zwei-Hälften-Regel gelten nur am PC/Tablet. */
+          const reduce = phone || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
           const top0 = btnToggleEarths.getBoundingClientRect().top;
           const y0 = window.scrollY;
           const h0 = cont.getBoundingClientRect().height;
@@ -18433,7 +18434,17 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           state.earthsCollapsed = collapsing;
           saveState();
           applyEarthsCollapsed();
+          /* Vorab entscheiden (ein Entweder-oder, kein Umschalten mitten in der Bewegung): Button festhalten oder Scroll-Position stehen lassen. */
+          let canPin = false;
+          if (collapsing) {
+            const finalShift = top0 - btnToggleEarths.getBoundingClientRect().top;   /* Endzustand ist hier schon aufgebaut */
+            /* Bildschirm in zwei Hälften: Steht der Button in der oberen Hälfte, wird er festgehalten (der Teil darüber ist dann ohnehin
+               größtenteils aus dem Bild). In der unteren Hälfte bleibt die Scroll-Position stehen und der Katalog gleitet weich nach oben – außer der Button würde dabei aus dem Bild gleiten. */
+            const glideStaysVisible = (top0 - finalShift) >= 40;   /* bliebe der Button beim Gleiten im Bild? (am Handy ist die Liste dafür zu hoch) */
+            canPin = phone || (y0 >= finalShift - 1 && (top0 < window.innerHeight * 0.5 || !glideStaysVisible));
+          }
           const pin = () => {
+            if (!canPin) return;
             const shift = btnToggleEarths.getBoundingClientRect().top - top0;
             if (Math.abs(shift) > 0.5) window.scrollBy({ top: shift, left: 0, behavior: 'instant' });
           };
