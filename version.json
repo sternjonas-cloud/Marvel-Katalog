@@ -1,15 +1,15 @@
 {
-  "version": "1.0.29",
+  "version": "1.0.30",
   "date": "2026-12-17",
   "notes": {
     "de": [
-      "Fehlerbehebung"
+      "Fehlerbehebung bei der PC-Version"
     ],
     "en": [
-      "Bug fixes"
+      "Bug fix for the PC version"
     ],
     "fr": [
-      "Corrections de bugs"
+      "Correction d’un bug de la version PC"
     ]
   }
 }

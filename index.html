@@ -18416,28 +18416,65 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
         };
         window.__applyEarthsUi = applyEarthsCollapsed;
         applyEarthsCollapsed();
+        let earthAnimBusy = false;
         btnToggleEarths.addEventListener('click', () => {
-          /* Zuklappen: der obere Teil rückt nach unten, der untere (Button + Katalog) bleibt an seiner Stelle im Bild.
-             Ausklappen: die Liste öffnet sich unter dem oberen Teil, die Scroll-Position bleibt unverändert. */
+          if (earthAnimBusy) return;
+          /* Zuklappen: Button, Hinweis-Banner und Katalog bleiben an ihrer Stelle im Bild, der obere Teil rückt nach unten.
+             Ausklappen: die Liste öffnet sich unter dem oberen Teil, die Scroll-Position bleibt unverändert.
+             Beides weich animiert, damit nichts ruckt (auch dann nicht, wenn die Seite zu kurz zum Ausgleichen ist). */
           const rootEl = document.documentElement;
-          const y0 = window.scrollY;
-          const top0 = btnToggleEarths.getBoundingClientRect().top;
+          const cont = earthFilters;
           const collapsing = !state.earthsCollapsed;
+          const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const top0 = btnToggleEarths.getBoundingClientRect().top;
+          const y0 = window.scrollY;
+          const h0 = cont.getBoundingClientRect().height;
           rootEl.style.overflowAnchor = 'none';
-          state.earthsCollapsed = !state.earthsCollapsed;
+          state.earthsCollapsed = collapsing;
           saveState();
           applyEarthsCollapsed();
-          if (collapsing) {
+          const pin = () => {
             const shift = btnToggleEarths.getBoundingClientRect().top - top0;
             if (Math.abs(shift) > 0.5) window.scrollBy({ top: shift, left: 0, behavior: 'instant' });
-          } else if (Math.abs(window.scrollY - y0) > 1) {
-            window.scrollTo({ top: y0, left: 0, behavior: 'instant' });
+          };
+          const finish = () => {
+            cont.style.height = ''; cont.style.overflow = ''; cont.style.transition = '';
+            if (collapsing) pin(); else if (Math.abs(window.scrollY - y0) > 1) window.scrollTo({ top: y0, left: 0, behavior: 'instant' });
+            const yEnd = window.scrollY;
+            earthAnimBusy = false;
+            setTimeout(() => {
+              if (!earthAnimBusy) {
+                if (Math.abs(window.scrollY - yEnd) > 1) window.scrollTo({ top: yEnd, left: 0, behavior: 'instant' });
+                rootEl.style.overflowAnchor = '';
+              }
+            }, 120);
+          };
+          earthAnimBusy = true;
+          if (reduce) { finish(); return; }
+          let from, to;
+          if (collapsing) {
+            cont.classList.remove('hidden');   /* sichtbar lassen, während sie zuklappt */
+            from = h0; to = 0;
+          } else {
+            from = 0; to = cont.getBoundingClientRect().height;   /* Zielhöhe der frisch eingeblendeten Liste */
           }
-          const y1 = window.scrollY;
-          setTimeout(() => {
-            if (Math.abs(window.scrollY - y1) > 1) window.scrollTo({ top: y1, left: 0, behavior: 'instant' });
-            rootEl.style.overflowAnchor = '';
-          }, 250);
+          cont.style.overflow = 'hidden';
+          cont.style.height = from + 'px';
+          void cont.offsetHeight;
+          if (collapsing) pin();
+          const dur = 260, t0 = performance.now();
+          const ease = (p) => 1 - Math.pow(1 - p, 3);
+          const step = (now) => {
+            const p = Math.min(1, (now - t0) / dur);
+            cont.style.height = (from + (to - from) * ease(p)) + 'px';
+            if (collapsing) pin();
+            if (p < 1) requestAnimationFrame(step);
+            else {
+              if (collapsing) cont.classList.add('hidden');
+              finish();
+            }
+          };
+          requestAnimationFrame(step);
         });
       }
 
