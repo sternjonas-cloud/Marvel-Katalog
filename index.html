@@ -18450,8 +18450,8 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           };
           const finish = () => {
             cont.style.height = ''; cont.style.overflow = ''; cont.style.transition = '';
-            cont.style.paddingTop = ''; cont.style.borderTopWidth = ''; cont.style.opacity = '';
-            if (earthLine) earthLine.style.opacity = '';
+            cont.style.paddingTop = ''; cont.style.borderTopWidth = ''; cont.style.marginTop = ''; cont.style.opacity = '';
+            if (earthLine) { earthLine.style.opacity = ''; earthLine.style.height = ''; earthLine.style.marginTop = ''; earthLine.style.overflow = ''; }
             if (collapsing) pin(); else if (Math.abs(window.scrollY - y0) > 1) window.scrollTo({ top: y0, left: 0, behavior: 'instant' });
             const yEnd = window.scrollY;
             earthAnimBusy = false;
@@ -18472,10 +18472,17 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
             from = 0; to = cont.getBoundingClientRect().height;   /* Zielhöhe der frisch eingeblendeten Liste */
           }
           const cs = getComputedStyle(cont);
-          const padTop = parseFloat(cs.paddingTop) || 0, borW = parseFloat(cs.borderTopWidth) || 0;
+          const padTop = parseFloat(cs.paddingTop) || 0, borW = parseFloat(cs.borderTopWidth) || 0, marTop = parseFloat(cs.marginTop) || 0;
+          /* „Aktiv: …“-Zeile wächst beim Zuklappen von 0 auf ihre Höhe (und schrumpft beim Aufklappen), damit am Ende nichts nachspringt */
+          let lineH = 0, lineMt = 0;
+          if (earthLine) {
+            if (!collapsing) earthLine.classList.remove('hidden');
+            lineH = earthLine.offsetHeight; lineMt = parseFloat(getComputedStyle(earthLine).marginTop) || 0;
+            earthLine.style.overflow = 'hidden';
+            if (collapsing) { earthLine.style.height = '0px'; earthLine.style.marginTop = '0px'; earthLine.style.opacity = '0'; }
+          }
           cont.style.overflow = 'hidden';
           cont.style.height = from + 'px';
-          if (collapsing && earthLine) earthLine.style.opacity = '0';
           void cont.offsetHeight;
           if (collapsing) pin();
           const dur = 260, t0 = performance.now();
@@ -18486,13 +18493,18 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
             cont.style.height = (from + (to - from) * e) + 'px';
             cont.style.paddingTop = (padTop * vis) + 'px';
             cont.style.borderTopWidth = (borW * vis) + 'px';
+            cont.style.marginTop = (marTop * vis) + 'px';
+            if (earthLine) {
+              earthLine.style.height = (lineH * (1 - vis)) + 'px';
+              earthLine.style.marginTop = (lineMt * (1 - vis)) + 'px';
+            }
             /* Erden blenden aus bzw. ein, statt angeschnitten zu werden; „Aktiv: …“ blendet beim Zuklappen dafür ein */
             cont.style.opacity = String(Math.max(0, Math.min(1, collapsing ? 1 - e * 1.7 : e * 1.7)));
-            if (collapsing && earthLine) earthLine.style.opacity = String(Math.min(1, e * 1.4));
+            if (earthLine) earthLine.style.opacity = String(Math.max(0, Math.min(1, collapsing ? e * 1.4 : 1 - e * 1.7)));
             if (collapsing) pin();
             if (p < 1) requestAnimationFrame(step);
             else {
-              if (collapsing) cont.classList.add('hidden');
+              if (collapsing) cont.classList.add('hidden'); else if (earthLine) earthLine.classList.add('hidden');
               finish();
             }
           };
