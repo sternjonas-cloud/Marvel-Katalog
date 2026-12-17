@@ -107,7 +107,11 @@
     body.menu-open .mn-burger-float{opacity:0;pointer-events:none}
     .mn-toolbar-top{position:relative}
     .mn-ign-wrap{margin-left:auto}
-    @media (max-width:1023px){.mn-toolbar-top>div:first-child>div{width:100%}.mn-ign-wrap{position:absolute;top:-4px;right:0}}
+    @media (max-width:1023px){.mn-toolbar-top>div:first-child>div{width:100%}.mn-ign-wrap{position:absolute;top:-4px;right:0}.mn-ign-wrap.mn-long{position:static;justify-content:flex-start}}
+    @media (max-width:639px){
+      #category-filters{display:grid !important;grid-template-columns:1fr 1fr;gap:8px 6px !important}
+      #category-filters>button{width:100%;min-width:0;padding:7px 8px !important;font-size:11.5px !important;line-height:1.25;text-align:center;display:flex;align-items:center;justify-content:center;border-radius:12px !important;overflow-wrap:anywhere}
+    }
     .mn-link{padding:4px 8px;font-size:13px;color:#94a3b8;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#475569;background:none;border:0;cursor:pointer;transition:color .15s}
     .mn-link:hover{color:#fff}
     .mn-link.on{color:#fcd34d;text-decoration:none;font-weight:600}
@@ -8666,6 +8670,7 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         { actor: 'Hayley Atwell', actorUrl: 'https://de.wikipedia.org/wiki/Hayley_Atwell', voice: 'Berenice Weichert', roles: [{ name: 'Margaret „Peggy“ Carter', url: 'https://de.wikipedia.org/wiki/Figuren_aus_dem_Marvel-Universum#Peggy_Carter' }] },
         { actor: 'India Rose Hemsworth', actorUrl: 'https://de.wikipedia.org/wiki/India_Rose_Hemsworth', roles: [{ name: 'Love', url: '' }] },
         { actor: 'Kathryn Newton', actorUrl: 'https://de.wikipedia.org/wiki/Kathryn_Newton', voice: 'Friedel Morgenstern', roles: [{ name: 'Cassie Lang', url: '' }] },
+        { actor: 'Iman Vellani', actorUrl: 'https://de.wikipedia.org/wiki/Iman_Vellani', voice: 'Clara Drews', roles: [{ name: 'Kamala Khan', url: '' }, { name: 'Ms. Marvel', url: 'https://de.wikipedia.org/wiki/Ms._Marvel' }] },
         { actor: 'Hailee Steinfeld', actorUrl: 'https://de.wikipedia.org/wiki/Hailee_Steinfeld', voice: 'Lena Schmidtke', roles: [{ name: 'Kate Bishop', url: '' }, { name: 'Hawkeye', url: 'https://de.wikipedia.org/wiki/Figuren_aus_dem_Marvel-Universum#Hawkeye_(II)_(Katherine_Elizabeth_%E2%80%9EKate%E2%80%9C_Bishop)' }] },
         { actor: 'Matthew Wood', actorUrl: 'https://de.wikipedia.org/wiki/Matthew_Wood', roles: [{ name: 'H.E.R.B.I.E. (Stimme)', url: '' }, { name: 'D.E.R.B.I.E. (Stimme)', url: '' }] },
         { actor: 'Wesley Holloway', actorUrl: '', voice: 'Jakob Gisbertz', roles: [{ name: 'James Rogers', url: '' }] },
@@ -8680,9 +8685,8 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
         { actor: 'Brie Larson', actorUrl: 'https://de.wikipedia.org/wiki/Brie_Larson', mute: true, roles: [{ name: 'Carol Danvers', url: '' }, { name: 'Captain Marvel', url: 'https://de.wikipedia.org/wiki/Captain_Marvel_(Marvel_Comics)' }] },
         { actor: 'Benedict Wong', actorUrl: 'https://de.wikipedia.org/wiki/Benedict_Wong', mute: true, roles: [{ name: 'Wong', url: 'https://de.wikipedia.org/wiki/Figuren_aus_dem_Marvel-Universum#Wong' }] },
         { actor: 'Benedict Cumberbatch', actorUrl: 'https://de.wikipedia.org/wiki/Benedict_Cumberbatch', mute: true, roles: [{ name: 'Dr. Stephen Strange', url: '' }, { name: 'Doctor Strange', url: '' }] },
-        { actor: 'Teyonah Parris', actorUrl: 'https://de.wikipedia.org/wiki/Teyonah_Parris', mute: true, roles: [{ name: 'Monica Rambeau', url: '' }, { name: 'Photon', url: '' }] },
+        { actor: 'Teyonah Parris', actorUrl: 'https://de.wikipedia.org/wiki/Teyonah_Parris', mute: true, roles: [{ name: 'Monica Rambeau', url: '' }, { name: 'Spectrum', url: '' }] },
         { actor: 'Elizabeth Olsen', actorUrl: 'https://de.wikipedia.org/wiki/Elizabeth_Olsen', mute: true, roles: [{ name: 'Wanda Maximoff', url: '' }, { name: 'Scarlet Witch', url: 'https://de.wikipedia.org/wiki/Figuren_aus_dem_Marvel-Universum#Scarlet_Witch' }] },
-        { actor: 'Iman Vellani', actorUrl: 'https://de.wikipedia.org/wiki/Iman_Vellani', voice: 'Clara Drews', roles: [{ name: 'Kamala Khan', url: '' }, { name: 'Ms. Marvel', url: 'https://de.wikipedia.org/wiki/Ms._Marvel' }] },
         { actor: 'Hugh Jackman', actorUrl: 'https://de.wikipedia.org/wiki/Hugh_Jackman', voice: 'Thomas Nero Wolff', roles: [{ name: 'James „Logan“ Howlett', url: '' }, { name: 'Wolverine', url: 'https://de.wikipedia.org/wiki/Wolverine_(Comicfigur)' }] },
         { actor: 'Ryan Reynolds', actorUrl: 'https://de.wikipedia.org/wiki/Ryan_Reynolds', voice: 'Dennis Schmidt-Foß', roles: [{ name: 'Wade Wilson', url: '' }, { name: 'Deadpool', url: 'https://de.wikipedia.org/wiki/Deadpool_(Comicfigur)' }] },
         { actor: 'Tobey Maguire', actorUrl: 'https://de.wikipedia.org/wiki/Tobey_Maguire', voice: 'Marius Clarén', roles: [{ name: 'Peter Parker', url: 'https://de.wikipedia.org/wiki/Figuren_aus_dem_Marvel-Universum#Spider-Man' }, { name: 'Spider-Man', url: 'https://de.wikipedia.org/wiki/Spider-Man' }] },
@@ -8817,7 +8821,7 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
       ],
       'the-marvels-2023': [
         { actor: 'Brie Larson', actorUrl: 'https://de.wikipedia.org/wiki/Brie_Larson', voice: 'Yvonne Greitzke', roles: [{ name: 'Carol Danvers', url: '' }, { name: 'Captain Marvel', url: 'https://de.wikipedia.org/wiki/Captain_Marvel_(Marvel_Comics)' }] },
-        { actor: 'Teyonah Parris', actorUrl: 'https://de.wikipedia.org/wiki/Teyonah_Parris', voice: 'Jacqueline Belle', roles: [{ name: 'Monica Rambeau', url: '' }, { name: 'Photon', url: '' }] },
+        { actor: 'Teyonah Parris', actorUrl: 'https://de.wikipedia.org/wiki/Teyonah_Parris', voice: 'Jacqueline Belle', roles: [{ name: 'Monica Rambeau', url: '' }, { name: 'Spectrum', url: '' }] },
         { actor: 'Iman Vellani', actorUrl: 'https://de.wikipedia.org/wiki/Iman_Vellani', voice: 'Clara Drews', roles: [{ name: 'Kamala Khan', url: '' }, { name: 'Ms. Marvel', url: 'https://de.wikipedia.org/wiki/Ms._Marvel' }] },
         { actor: 'Samuel L. Jackson', actorUrl: 'https://de.wikipedia.org/wiki/Samuel_L._Jackson', voice: 'Engelbert von Nordhausen', roles: [{ name: 'Nick Fury', url: 'https://de.wikipedia.org/wiki/Figuren_aus_dem_Marvel-Universum#Nick_Fury' }] },
         { actor: 'Zawe Ashton', actorUrl: 'https://de.wikipedia.org/wiki/Zawe_Ashton', voice: 'Nurcan Özdemir', roles: [{ name: 'Dar-Benn', url: '' }] },
@@ -17388,6 +17392,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
         btnIgnored.className = showIgnoredView
           ? 'mn-link on'
           : 'mn-link';
+        if (btnIgnored.parentElement) btnIgnored.parentElement.classList.toggle('mn-long', !!showIgnoredView);
       }
 
       if (toggleWatched) {
