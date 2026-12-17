@@ -18417,16 +18417,18 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
         window.__applyEarthsUi = applyEarthsCollapsed;
         applyEarthsCollapsed();
         btnToggleEarths.addEventListener('click', () => {
-          /* Der Button soll beim Ein-/Ausklappen exakt an derselben Stelle im Bild bleiben (kein Springen, auch ohne Scroll-Anchoring des Browsers) */
+          /* Die Scroll-Position bleibt beim Ein-/Ausklappen unverändert: weder der Browser (Scroll-Anchoring) noch der Fokus des Buttons dürfen die Ansicht verschieben */
           const rootEl = document.documentElement;
-          const yBefore = btnToggleEarths.getBoundingClientRect().top;
+          const y0 = window.scrollY;
           rootEl.style.overflowAnchor = 'none';
           state.earthsCollapsed = !state.earthsCollapsed;
           saveState();
           applyEarthsCollapsed();
-          const shift = btnToggleEarths.getBoundingClientRect().top - yBefore;
-          if (Math.abs(shift) > 0.5) window.scrollBy({ top: shift, left: 0, behavior: 'instant' });
-          setTimeout(() => { rootEl.style.overflowAnchor = ''; }, 250);
+          if (Math.abs(window.scrollY - y0) > 1) window.scrollTo({ top: y0, left: 0, behavior: 'instant' });
+          setTimeout(() => {
+            if (Math.abs(window.scrollY - y0) > 1) window.scrollTo({ top: y0, left: 0, behavior: 'instant' });
+            rootEl.style.overflowAnchor = '';
+          }, 250);
         });
       }
 

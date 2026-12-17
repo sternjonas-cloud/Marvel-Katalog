@@ -1,9 +1,15 @@
 {
-  "version": "1.0.26",
+  "version": "1.0.27",
   "date": "2026-12-17",
   "notes": {
-    "de": [],
-    "en": [],
-    "fr": []
+    "de": [
+      "Fehlerbehebung"
+    ],
+    "en": [
+      "Bug fixes"
+    ],
+    "fr": [
+      "Corrections de bugs"
+    ]
   }
 }
