@@ -18450,6 +18450,8 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           };
           const finish = () => {
             cont.style.height = ''; cont.style.overflow = ''; cont.style.transition = '';
+            cont.style.paddingTop = ''; cont.style.borderTopWidth = ''; cont.style.opacity = '';
+            if (earthLine) earthLine.style.opacity = '';
             if (collapsing) pin(); else if (Math.abs(window.scrollY - y0) > 1) window.scrollTo({ top: y0, left: 0, behavior: 'instant' });
             const yEnd = window.scrollY;
             earthAnimBusy = false;
@@ -18469,15 +18471,24 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           } else {
             from = 0; to = cont.getBoundingClientRect().height;   /* Zielhöhe der frisch eingeblendeten Liste */
           }
+          const cs = getComputedStyle(cont);
+          const padTop = parseFloat(cs.paddingTop) || 0, borW = parseFloat(cs.borderTopWidth) || 0;
           cont.style.overflow = 'hidden';
           cont.style.height = from + 'px';
+          if (collapsing && earthLine) earthLine.style.opacity = '0';
           void cont.offsetHeight;
           if (collapsing) pin();
           const dur = 260, t0 = performance.now();
           const ease = (p) => 1 - Math.pow(1 - p, 3);
           const step = (now) => {
             const p = Math.min(1, (now - t0) / dur);
-            cont.style.height = (from + (to - from) * ease(p)) + 'px';
+            const e = ease(p), vis = collapsing ? 1 - e : e;   /* sichtbarer Anteil der Liste */
+            cont.style.height = (from + (to - from) * e) + 'px';
+            cont.style.paddingTop = (padTop * vis) + 'px';
+            cont.style.borderTopWidth = (borW * vis) + 'px';
+            /* Erden blenden aus bzw. ein, statt angeschnitten zu werden; „Aktiv: …“ blendet beim Zuklappen dafür ein */
+            cont.style.opacity = String(Math.max(0, Math.min(1, collapsing ? 1 - e * 1.7 : e * 1.7)));
+            if (collapsing && earthLine) earthLine.style.opacity = String(Math.min(1, e * 1.4));
             if (collapsing) pin();
             if (p < 1) requestAnimationFrame(step);
             else {
