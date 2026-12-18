@@ -1,9 +1,15 @@
 {
-  "version": "1.0.41",
-  "date": "2026-12-18",
+  "version": "1.0.42",
+  "date": "2026-12-19",
   "notes": {
-    "de": [],
-    "en": [],
-    "fr": []
+    "de": [
+      "Neue Fun Facts, Cast-Erweiterungen und kleine Korrekturen"
+    ],
+    "en": [
+      "New fun facts, cast additions and small fixes"
+    ],
+    "fr": [
+      "Nouveaux fun facts, ajouts au casting et petites corrections"
+    ]
   }
 }
