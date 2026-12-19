@@ -186,6 +186,9 @@
     .mt-tip b{display:block;font-size:13px;color:#fff;font-weight:600}
     .mt-tip span{display:block;margin-top:2px;font-size:11px;color:#94a3b8;white-space:normal}
     .mt-tip span.mt-n{color:#cbd5e1}
+    .mt-ls{margin-top:6px;padding-top:6px;border-top:1px solid #2b3a55;max-width:208px}
+    .mt-ls div{font-size:11px;line-height:1.5;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mt-ls div.mt-more{color:#94a3b8;font-style:italic}
     .mt-tip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;width:10px;height:10px;margin-left:-5px;background:rgba(8,14,30,.94);border-right:1px solid #2b3a55;border-bottom:1px solid #2b3a55;transform:rotate(45deg)}
     .mt-tip.below{transform:translate(-50%,0);margin-top:12px}
     .mt-tip.below::after{bottom:auto;top:-6px;border:0;border-left:1px solid #2b3a55;border-top:1px solid #2b3a55}
@@ -21081,7 +21084,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
 <g data-earth="Earth-92131" class="earth"><title>Earth-92131 · 12 Titel</title><circle cx="306" cy="233" r="10.3" fill="#c4a3ff" fill-opacity=".3"/><circle cx="306" cy="233" r="6.3" fill="#c4a3ff"/><circle cx="304" cy="231" r="2.0" fill="#fff" fill-opacity=".9"/></g>
 <g data-earth="Earth-688B" class="earth"><title>Earth-688B · 7 Titel</title><circle cx="287" cy="236" r="9.6" fill="#ff8bd1" fill-opacity=".3"/><circle cx="287" cy="236" r="5.6" fill="#ff8bd1"/><circle cx="285" cy="234" r="1.8" fill="#fff" fill-opacity=".9"/></g>
 <g data-earth="Earth-14123" class="earth"><title>Earth-14123 · 7 Titel</title><circle cx="295" cy="217" r="9.6" fill="#5eead4" fill-opacity=".3"/><circle cx="295" cy="217" r="5.6" fill="#5eead4"/><circle cx="293" cy="216" r="1.8" fill="#fff" fill-opacity=".9"/></g>
-<g data-earth="" class="earth"><title> · 7 Titel</title><circle cx="278" cy="212" r="9.6" fill="#9be37a" fill-opacity=".3"/><circle cx="278" cy="212" r="5.6" fill="#9be37a"/><circle cx="276" cy="211" r="1.8" fill="#fff" fill-opacity=".9"/></g>
+
 <g data-earth="Earth-534834" class="earth"><title>Earth-534834 · 6 Titel</title><circle cx="303" cy="202" r="9.4" fill="#8fd4ff" fill-opacity=".3"/><circle cx="303" cy="202" r="5.4" fill="#8fd4ff"/><circle cx="301" cy="200" r="1.7" fill="#fff" fill-opacity=".9"/></g>
 <g data-earth="Earth-1218" class="earth"><title>Earth-1218 · 6 Titel</title><circle cx="255" cy="216" r="9.4" fill="#7aa2ff" fill-opacity=".3"/><circle cx="255" cy="216" r="5.4" fill="#7aa2ff"/><circle cx="254" cy="214" r="1.7" fill="#fff" fill-opacity=".9"/></g>
 <g data-earth="Earth-26320" class="earth"><title>Earth-26320 · 5 Titel</title><circle cx="321" cy="200" r="9.2" fill="#c4a3ff" fill-opacity=".3"/><circle cx="321" cy="200" r="5.2" fill="#c4a3ff"/><circle cx="320" cy="198" r="1.7" fill="#fff" fill-opacity=".9"/></g>
@@ -21131,8 +21134,8 @@ function boot(){
 (function(){
 var svg=document.getElementById('mt-tree'),wrap=document.getElementById('mt-wrap'),sec=wrap.closest('.mn-tree');
 var tip=document.createElement('div');tip.className='mt-tip';tip.setAttribute('role','tooltip');
-tip.innerHTML='<b><em style="font-style:normal"></em></b><span class="mt-nm"></span><span class="mt-n"></span>';sec.appendChild(tip);
-var nm=tip.querySelector('em'),sub=tip.querySelector('.mt-nm'),ct=tip.querySelector('.mt-n'),cur=null;
+tip.innerHTML='<b><em style="font-style:normal"></em></b><span class="mt-nm"></span><span class="mt-n"></span><div class="mt-ls"></div>';sec.appendChild(tip);
+var nm=tip.querySelector('em'),sub=tip.querySelector('.mt-nm'),ct=tip.querySelector('.mt-n'),ls=tip.querySelector('.mt-ls'),cur=null;
 var NAMES={'Earth-616':'MCU','Earth-828':'MCU','Earth-1218':'Unsere Welt','Earth-1226':'Hit Monkey','Earth-5724':'Nick Fury','Earth-688B':"Sony's Universe of Marvel Characters",'Earth-10005':'X-Men','Earth-11052':'X-Men: Evolution','Earth-12933':'Men in Black','Earth-14123':'Baymax','Earth-14133':'Kingsman','Earth-15866':'Fant4stic Four','Earth-1610B':'Into The Spider-Verse','Earth-26320':'Blade','Earth-32102':'Moon Girl','Earth-58460':'Man-Thing','Earth-58470':'Howard the Duck','Earth-58627':'The Punisher (1989)','Earth-58732':'Punisher','Earth-62533':'Spider-Noir','Earth-86445':'Der freundliche Spider-Man aus der Nachbarschaft','Earth-92131':"X-Men '97",'Earth-96283':'Spider-Man','Earth-120703':'Amazing Spider-Man','Earth-121347':'Ghost Rider','Earth-121698':'Fantastic Four','Earth-400083':'Hulk','Earth-700029':'Generation X','Earth-701306':'Daredevil','Earth-704509':'Mutant X','Earth-534834':'Marvel Action Hour','Earth-TRN226':'Kick-Ass','Earth-TRN741':'Red Sonja','Earth-TRN836':'Helstrom','Earth-17040':'Legion','Earth-17372':'The Gifted','Earth-17315':'Logan \u2013 The Wolverine','Earth-838':'Doctor Strange in the Multiverse of Madness','Earth-TRN954':'Doctor Strange in the Multiverse of Madness','Earth-89521':'Marvel Zombies'};
 function T(de,en,fr){var l=(typeof currentLang!=='undefined'&&currentLang)||'de';return l==='en'?en:l==='fr'?fr:de}
 NAMES['Earth-1218']=null;NAMES['Earth-86445']=null;
@@ -21146,13 +21149,31 @@ function label(k){
   var nm0=k==='Earth-1218'?T('Unsere Welt','Our world','Notre monde'):k==='Earth-86445'?T('Der freundliche Spider-Man aus der Nachbarschaft','Your Friendly Neighborhood Spider-Man','Spider-Man\u00a0: Votre sympathique voisin'):(NAMES[k]||'');
   return [k.replace('Earth-',T('Erde-','Earth-','Terre-')),nm0];
 }
+var TCACHE={};
+function titlesFor(k){
+  var key=((typeof currentLang!=='undefined'&&currentLang)||'de')+'|'+k;if(TCACHE[key])return TCACHE[key];
+  var seen={},out=[];
+  (typeof MASTER_ENTRIES!=='undefined'?MASTER_ENTRIES.slice().sort(function(a,b){var x=+a.releaseOrder,y=+b.releaseOrder;return (isNaN(x)?1e9:x)-(isNaN(y)?1e9:y)}):[]).forEach(function(e){
+    if(e.type==='Credit-Einschub')return;
+    var es=(e.earth||'').split('\u2022').map(function(x){return x.trim()});
+    if(es.indexOf(k)<0)return;
+    var t=String(e.title||'').replace(/\s*[\u2013-]\s*(Staffel|Season|Saison)\b.*$/i,'').replace(/\s*\((Staffel|Season|Saison)\s*\d+[^)]*\)\s*$/i,'').trim();
+    if(!seen[t]){seen[t]=1;out.push(t)}
+  });
+  return TCACHE[key]=out;
+}
 function cnt(n){return n+' '+(n===1?T('Titel','title','titre'):T('Titel','titles','titres'))}
 function hide(){if(cur)cur.classList.remove('on');cur=null;tip.classList.remove('show')}
 function show(g){
   if(cur&&cur!==g)cur.classList.remove('on');
   cur=g;g.classList.add('on');
   var lb=label(g.dataset.earth);nm.textContent=lb[0];sub.textContent=lb[1];sub.style.display=lb[1]?'block':'none';
-  var n=+g.dataset.n;ct.textContent=cnt(n);ct.style.display=g.dataset.earth==='Weltenherz'?'none':'block';
+  var isH=g.dataset.earth==='Weltenherz',tl=isH?[]:titlesFor(g.dataset.earth),MAXL=12;
+  ct.textContent=cnt(tl.length);ct.style.display=isH?'none':'block';
+  ls.textContent='';ls.style.display=tl.length?'block':'none';
+  tl.slice(0,MAXL).forEach(function(t){var d=document.createElement('div');d.textContent=t;ls.appendChild(d)});
+  if(tl.length>MAXL){var m=document.createElement('div');m.className='mt-more';m.textContent=T('\u2026 und '+(tl.length-MAXL)+' weitere','\u2026 and '+(tl.length-MAXL)+' more','\u2026 et '+(tl.length-MAXL)+' autres');ls.appendChild(m)}
+  g.setAttribute('aria-label',label(g.dataset.earth)[0]+(isH?'':', '+cnt(tl.length)));
   var w=sec.getBoundingClientRect(),o=g.querySelector('.main').getBoundingClientRect();
   var ox=o.left+o.width/2-w.left,top=o.top-w.top,bot=o.bottom-w.top;
   tip.classList.remove('below');tip.style.left=ox+'px';tip.style.top=top+'px';tip.classList.add('show');
