@@ -1,9 +1,15 @@
 {
-  "version": "1.0.51",
+  "version": "1.0.52",
   "date": "2026-12-20",
   "notes": {
-    "de": [],
-    "en": [],
-    "fr": []
+    "de": [
+      "Neue Fun Facts, besserer Schutz gegen Spoiler, neue Credit Szenen"
+    ],
+    "en": [
+      "New fun facts, better spoiler protection, new credit scenes"
+    ],
+    "fr": [
+      "Nouveaux fun facts, meilleure protection contre les spoilers, nouvelles scènes de crédits"
+    ]
   }
 }
