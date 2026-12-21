@@ -1,15 +1,15 @@
 {
-  "version": "1.0.55",
+  "version": "1.0.56",
   "date": "2026-12-21",
   "notes": {
     "de": [
-      "Update Vorher Sehen und Anpassung der Statistiken"
+      "Kleinere Designupdates und -korrekturen"
     ],
     "en": [
-      "Updated “Watch before” lists and improved statistics"
+      "Minor design updates and fixes"
     ],
     "fr": [
-      "Mise à jour des listes « À voir avant » et statistiques améliorées"
+      "Petites mises à jour et corrections de design"
     ]
   }
 }
