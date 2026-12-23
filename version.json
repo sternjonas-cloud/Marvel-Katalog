@@ -1,30 +1,15 @@
 {
-  "version": "1.0.58",
-  "date": "2026-12-22",
+  "version": "1.0.59",
+  "date": "2026-12-23",
   "notes": {
     "de": [
-      "Neues Bewertungssystem für Serien",
-      "Zuletzt gesehene Titel",
-      "Auswahlmöglichkeit einer vereinfachten Darstellung",
-      "Haken bei der Vorher-sehen-Liste",
-      "Ergänzungen bei Fun Facts, Vorher sehen und Casts",
-      "Weitere kleine Korrekturen und Ergänzungen"
+      "Kleine Updates zur einfacheren Bedienung"
     ],
     "en": [
-      "New rating system for series",
-      "Recently watched titles",
-      "Option for a simplified view",
-      "Checkmarks in the “Watch before” list",
-      "Additions to fun facts, “Watch before” and casts",
-      "Other small fixes and additions"
+      "Small updates for easier use"
     ],
     "fr": [
-      "Nouveau système de notation pour les séries",
-      "Titres vus récemment",
-      "Option d’affichage simplifié",
-      "Coches dans la liste « À voir avant »",
-      "Ajouts aux anecdotes, à « À voir avant » et aux distributions",
-      "Autres petites corrections et ajouts"
+      "Petites mises à jour pour une utilisation plus simple"
     ]
   }
 }

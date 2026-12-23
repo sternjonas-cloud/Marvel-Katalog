@@ -199,6 +199,7 @@
     .mn-line{flex:1;height:1px;background:#1e293b}
     .mn-pill{display:flex;align-items:center;gap:8px;padding:4px 14px;border-radius:999px;border:1px solid #334155;background:transparent;color:#94a3b8;font-size:13px;font-weight:500;cursor:pointer;transition:color .15s,border-color .15s}
     .mn-pill:hover{color:#fff;border-color:#64748b}
+    @media (hover:none){.mn-pill:hover{color:#94a3b8;border-color:#334155}}
     .mn-pill svg{transition:transform .2s}
     .mn-active{text-align:center;font-size:13px;color:#94a3b8}
     .mn-active b{color:#e2e8f0;font-weight:600}
@@ -324,6 +325,17 @@ body.view-compact article:not(.cx-open) .cx-chev-wrap{display:flex !important;fl
 body.view-compact article.cx-open .cx-less{display:flex !important}
 .cx-chev{width:28px;height:28px;border-radius:50%;border:1px solid #334155;background:none;color:#94a3b8;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .cx-less{width:100%;justify-content:center;align-items:center;gap:6px;margin-top:10px;padding:8px;border-radius:12px;border:1px solid #1e293b;background:rgba(15,23,42,.6);color:#94a3b8;font-size:13px;cursor:pointer}
+</style>
+<style id="cb-style">
+.cb .rb-title{width:100%;cursor:pointer;position:relative;margin-bottom:0 !important;padding-right:22px}
+.cb .rb-title::after{content:"\25BE";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:13px;transition:transform .15s}
+.cb.cb-open .rb-title::after{transform:translateY(-50%) rotate(180deg)}
+.cb .cb-sum{margin-left:auto;font-size:12px;font-weight:700;color:#fbbf24;white-space:nowrap}
+.cb.cb-open .cb-sum{display:none}
+.cb:not(.cb-open) .rb-head,.cb:not(.cb-open) .rb-wrap{flex:1 1 100%;width:100%}
+.cb:not(.cb-open) [data-r=stars],.cb:not(.cb-open) [data-r=eptitle],.cb:not(.cb-open) .rb-controls,.cb:not(.cb-open) .rb-nav,.cb:not(.cb-open) .rb-wrap~*:not(.rb-dd){display:none !important}
+.cb:not(.cb-open){padding-top:9px !important;padding-bottom:9px !important}
+.cb.cb-open .rb-title{margin-bottom:4px !important}
 </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-red-600 selection:text-white">
@@ -473,6 +485,14 @@ body.view-compact article.cx-open .cx-less{display:flex !important}
       </div>
 
       <!-- Untere Reihe: Kategorie- & Erden-Filter -->
+      <div id="earth-top-row" class="mn-earth-row">
+        <span class="mn-line"></span>
+        <button id="btn-earths-top" type="button" class="mn-pill">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l4-4 4 4"/></svg>
+          <span>Erden einklappen</span>
+        </button>
+        <span class="mn-line"></span>
+      </div>
       <div id="category-filters" class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
         <!-- Buttons werden dynamisch verwaltet -->
       </div>
@@ -8312,7 +8332,8 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
       earthsCollapsed: false,
       hideUnreleased: false,
       hideUnavailable: false,
-      ratingsCollapsed: false,
+      ratingsCollapsed: true,
+      ratingsFoldV2: true,
       ratingMode: 'episode',
       viewMode: 'std',
       history: [],
@@ -15507,7 +15528,8 @@ synopsis: 'In kurzen Episoden kümmert sich der Pflegeroboter Baymax um Menschen
           earthsCollapsed: typeof parsed.earthsCollapsed === 'boolean' ? parsed.earthsCollapsed : false,
           hideUnreleased: parsed.hideUnreleased === true,
           hideUnavailable: parsed.hideUnavailable === true,
-          ratingsCollapsed: typeof parsed.ratingsCollapsed === 'boolean' ? parsed.ratingsCollapsed : false,
+          ratingsCollapsed: (parsed.ratingsFoldV2 === true && typeof parsed.ratingsCollapsed === 'boolean') ? parsed.ratingsCollapsed : true,
+          ratingsFoldV2: true,
           ratings: sanitizeRatings(parsed.ratings),
           episodeRatings: sanitizeRatings(parsed.episodeRatings),
           ratingMode: parsed.ratingMode === 'season' ? 'season' : 'episode',
@@ -19059,7 +19081,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
         if (castPanel) twoColBoxes.appendChild(castPanel);
         twoColBoxes.appendChild(credBox);
         contentWrap.appendChild(twoColBoxes);
-        if (((entry.type === 'Film' || entry.type === 'Serie' || entry.type === 'Special' || entry.type === 'One-Shot') && !entry.releaseOnly && !entry.chronoOnly || RATING_BOX_EXTRA_IDS.includes(entry.id)) && !state.ratingsCollapsed) {
+        if (((entry.type === 'Film' || entry.type === 'Serie' || entry.type === 'Special' || entry.type === 'One-Shot') && !entry.releaseOnly && !entry.chronoOnly || RATING_BOX_EXTRA_IDS.includes(entry.id))) {
           contentWrap.appendChild(buildRatingBox(entry.id));
         }
 
@@ -19513,12 +19535,17 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
       }
 
       if (btnToggleEarths && earthFilters) {
+        const btnEarthsTop = document.getElementById('btn-earths-top');
+        let earthFromTop = false;
+        if (btnEarthsTop) btnEarthsTop.addEventListener('click', () => { earthFromTop = true; btnToggleEarths.click(); });
         const earthLabel = document.getElementById('earth-toggle-label');
         const earthArrow = document.getElementById('earth-toggle-arrow');
         const earthLine = document.getElementById('earth-active-line');
         const earthName = document.getElementById('earth-active-name');
         const applyEarthsCollapsed = () => {
           earthFilters.classList.toggle('hidden', state.earthsCollapsed);
+          const earthTop = document.getElementById('earth-top-row');
+          if (earthTop) earthTop.classList.toggle('hidden', state.earthsCollapsed);
           if (earthLabel) earthLabel.textContent = state.earthsCollapsed ? 'Erden ausklappen' : 'Erden einklappen';
           if (earthArrow) earthArrow.style.transform = state.earthsCollapsed ? 'rotate(180deg)' : '';
           btnToggleEarths.setAttribute('aria-expanded', String(!state.earthsCollapsed));
@@ -19544,7 +19571,8 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           const collapsing = !state.earthsCollapsed;
           const phone = window.innerWidth < 640 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);   /* Handy: bleibt wie bisher – sofort, Button wird festgehalten. Die Animation und die Zwei-Hälften-Regel gelten nur am PC/Tablet. */
           const reduce = phone || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-          const top0 = btnToggleEarths.getBoundingClientRect().top;
+          const top0 = (earthFromTop && btnEarthsTop ? btnEarthsTop : btnToggleEarths).getBoundingClientRect().top;
+          earthFromTop = false;
           const y0 = window.scrollY;
           const h0 = cont.getBoundingClientRect().height;
           rootEl.style.overflowAnchor = 'none';
@@ -19659,7 +19687,7 @@ function pcPiece(src,r,w,h,A,B,anim,dur,isBox,defer){
           state.ratingsCollapsed = !state.ratingsCollapsed;
           saveState();
           applyRatingsCollapsed();
-          renderEntries();
+          if (window.__cbApply) window.__cbApply(); else renderEntries();
         });
       }
 
@@ -22180,6 +22208,23 @@ document.addEventListener('click',function(ev){
 var c=document.getElementById('entries-container');
 if(c){new MutationObserver(function(){scan()}).observe(c,{childList:true,subtree:true});}
 apply();scan();
+})();
+</script>
+<script>
+(function(){
+var ov={};
+function isOpen(id){return ov[id]!==undefined?ov[id]:!state.ratingsCollapsed}
+function sum(box){var el=box.querySelector('.cb-sum');if(!el)return;var v=box.querySelector('[data-r=val]');var foot=box.querySelector('.rb-wrap~div:not(.rb-dd)');var epn=box.querySelector('[data-r=numtxt]');
+ var t;if(foot&&/bewertet|rated|not\u00e9/i.test(foot.textContent||''))t=foot.textContent.trim();else t=v?v.textContent.trim():'\u2013';
+ if(!foot&&epn&&v)t=epn.textContent.trim()+': '+v.textContent.trim();
+ if(el.textContent!==t)el.textContent=t}
+function prep(box){var a=box.closest('article');var id=a?a.dataset.entryId:'';
+ if(!box.classList.contains('cb')){var ti=box.querySelector('.rb-title');if(!ti)return;box.classList.add('cb');var sp=document.createElement('span');sp.className='cb-sum';var nav=ti.querySelector('.rb-nav');if(nav)ti.insertBefore(sp,nav);else ti.appendChild(sp);}
+ var o=isOpen(id);if(box.classList.contains('cb-open')!==o)box.classList.toggle('cb-open',o);sum(box)}
+function scan(){document.querySelectorAll('article[data-entry-id] .rb-wrap').forEach(function(w){var box=w.parentElement;if(box)prep(box)})}
+window.__cbApply=function(){ov={};scan()};
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('.cb .rb-title');if(!t)return;if(ev.target.closest('.rb-nav'))return;var box=t.closest('.cb');var a=box.closest('article');var id=a.dataset.entryId;ov[id]=!isOpen(id);box.classList.toggle('cb-open',ov[id])});
+var c=document.getElementById('entries-container');if(c)new MutationObserver(function(){scan()}).observe(c,{childList:true,subtree:true,characterData:true});scan();
 })();
 </script>
 <script>
